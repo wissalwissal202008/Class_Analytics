@@ -120,7 +120,7 @@ def compute_reference(df: pd.DataFrame) -> dict:
 
     # Par matière : moyenne des moyennes des étudiants sur la matière seule
     somme_mat = df.groupby(["Matiere", "Etudiant_ID"])[["Note", "Note_Max"]].sum()
-    moy_mat = somme_mat["Note"] / somme_mat["Note_Max"] * 20
+    moy_mat = (somme_mat["Note"] / somme_mat["Note_Max"] * 20).round(2)
     par_matiere = pd.DataFrame({
         "Moyenne": moy_mat.groupby("Matiere").mean().round(2),
         "Taux_reussite": (moy_mat >= config.SEUIL_ADMIS).groupby("Matiere").mean().round(4),

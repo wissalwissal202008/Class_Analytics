@@ -1,0 +1,13 @@
+Etudiant_ID,Matiere,Question_ID,Notion,Note,Note_Max
+E001,Python,Q01,Variables,3,4
+E001,Python,Q02,Variables,2,3
+E001,Python,Q03,Boucles,6,5
+E002,Python,Q01,Variables,2.5,4
+E002,Python,Q02,Variables,1,3
+E002,Python,Q03,Boucles,4,5
+E003,Python,Q01,Variables,4.5,4
+E003,Python,Q02,Variables,3,3
+E003,Python,Q03,Boucles,2,5
+E004,Python,Q01,Variables,1,4
+E004,Python,Q02,Variables,-1,3
+E004,Python,Q03,Boucles,5,5
