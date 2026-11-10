@@ -1,0 +1,19 @@
+Question_ID,Matiere,Notion,Note_Max
+Q01,Python,Variables,4
+Q02,Python,Variables,3
+Q03,Python,Boucles,5
+Q04,Python,Boucles,4
+Q05,Python,Fonctions,2
+Q06,Python,Fonctions,5
+Q07,Mathématiques,Fractions,3
+Q08,Mathématiques,Fractions,4
+Q09,Mathématiques,Équations,5
+Q10,Mathématiques,Équations,2
+Q11,Mathématiques,Probabilités,4
+Q12,Mathématiques,Probabilités,3
+Q13,Bases de données,Modélisation,4
+Q14,Bases de données,Modélisation,5
+Q15,Bases de données,Requêtes SQL,3
+Q16,Bases de données,Requêtes SQL,2
+Q17,Bases de données,Jointures,4
+Q18,Bases de données,Jointures,5
