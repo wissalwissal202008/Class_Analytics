@@ -1,0 +1,13 @@
+# ============================================================
+# requirements.txt – Dépendances du projet Class Analytics
+# ============================================================
+
+# LLM & API
+openai>=1.0.0
+
+# Variables d'environnement
+python-dotenv>=1.0.0
+
+# Tests
+pytest>=7.0.0
+pytest-mock>=3.0.0
