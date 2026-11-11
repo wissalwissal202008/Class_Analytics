@@ -1,12 +1,17 @@
 """Tests de modules/data_cleaning.py."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
-from conftest import DATA, TEST_FILES
 from modules import data_cleaning
 from modules.data_cleaning import clean_data
 from modules.import_data import load_file
+
+# Chemins calculés ici : les tests marchent avec ou sans tests/__init__.py
+DATA = Path(__file__).resolve().parent.parent / "data"
+TEST_FILES = DATA / "test_files"
 
 CORRESPONDANCE = DATA / "correspondance_questions.csv"
 COLONNES_PROPRES = ["Etudiant_ID", "Matiere", "Question_ID", "Notion", "Note", "Note_Max", "Taux"]

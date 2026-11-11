@@ -1,13 +1,18 @@
 """Tests de modules/import_data.py."""
 
+from pathlib import Path
+
 import io
 
 import pandas as pd
 import pytest
 
-from conftest import DATA, TEST_FILES
 from modules import import_data
 from modules.import_data import load_file
+
+# Chemins calculés ici : les tests marchent avec ou sans tests/__init__.py
+DATA = Path(__file__).resolve().parent.parent / "data"
+TEST_FILES = DATA / "test_files"
 
 CORRESPONDANCE = DATA / "correspondance_questions.csv"
 

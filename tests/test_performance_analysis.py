@@ -1,12 +1,17 @@
 """Tests de modules/performance_analysis.py (valeurs calculées à la main dans conftest.py)."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
-from conftest import DATA
 from modules import performance_analysis as perf
 from modules.data_cleaning import clean_data
 from modules.import_data import load_file
+
+# Chemins calculés ici : les tests marchent avec ou sans tests/__init__.py
+DATA = Path(__file__).resolve().parent.parent / "data"
+TEST_FILES = DATA / "test_files"
 
 
 def test_by_subject(df_mini):

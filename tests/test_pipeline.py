@@ -1,11 +1,21 @@
 """Tests de modules/pipeline.py."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
-from conftest import DATA, TEST_FILES
-from fake_results import FAKE_RESULTS
 from modules.pipeline import run_analysis
+
+# Avec tests/__init__.py (branche de Douaa), tests/ est un paquet ; sans, c'est un simple dossier
+try:
+    from tests.fake_results import FAKE_RESULTS
+except ModuleNotFoundError:
+    from fake_results import FAKE_RESULTS
+
+# Chemins calculés ici : les tests marchent avec ou sans tests/__init__.py
+DATA = Path(__file__).resolve().parent.parent / "data"
+TEST_FILES = DATA / "test_files"
 
 CORRESPONDANCE = DATA / "correspondance_questions.csv"
 

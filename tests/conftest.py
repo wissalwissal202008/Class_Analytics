@@ -14,9 +14,6 @@ import pytest
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
-DATA = RACINE / "data"
-TEST_FILES = DATA / "test_files"
-
 
 @pytest.fixture
 def df_mini() -> pd.DataFrame:
