@@ -16,6 +16,14 @@ validez ; s'il faut le changer, la modification est localisée dans le module ci
 | 6 | Les lignes entièrement vides du fichier sont ignorées sans être signalées. La numérotation des lignes reste celle du fichier. | | `import_data.py` | ☐ |
 | 7 | `load_file` range le numéro de ligne du fichier dans l'index du DataFrame (nommé `Ligne`) et le format dans `df.attrs`. Si `clean_data` reçoit un DataFrame construit à la main, ses lignes sont numérotées à partir de 2. | | `import_data.py`, `data_cleaning.py` | ☐ |
 | 8 | Les motifs d'erreur sont des phrases en français, prêtes à afficher telles quelles dans l'interface. | voir liste ci-dessous | `data_cleaning.py` | ☐ |
+| 9 | Le professeur importe son fichier tel qu'il est : les colonnes sont reconnues d'après leur nom (accents et majuscules ignorés) et leur contenu, les colonnes inutiles (Nom, Total, Moyenne…) sont ignorées. Sans nom d'identifiant reconnu, la première colonne est l'identifiant. | « N° anonymat », « Ex1 (/4) » | `import_data.py` | ☐ |
+| 10 | Barème absent de tous les fichiers : estimé d'après la meilleure note obtenue, arrondie à l'entier supérieur, avec un avertissement. | meilleure note 3,5 → barème 4 | `import_data.py` | ☐ |
+| 11 | Matière ou notion absente de tous les fichiers : valeur « Non renseignée », avec un avertissement ; une notion « Non renseignée » n'est jamais signalée « à revoir ». | | `import_data.py`, `performance_analysis.py` | ☐ |
+| 12 | Les avertissements sont placés au début de `erreurs` (`ligne` = `None`) et ne sont pas comptés dans `lignes_rejetees`. | | `pipeline.py` | ☐ |
+
+**Écart avec le CDC (section 4.3 et critères 8.2)** : un fichier large sans correspondance
+et une correspondance sans ses 4 colonnes ne sont plus rejetés ; ils sont analysés avec
+des avertissements (décision de Wissal : le professeur ne doit pas adapter son fichier).
 
 ## Motifs d'erreur produits (hypothèse 8)
 
@@ -30,7 +38,8 @@ validez ; s'il faut le changer, la modification est localisée dans le module ci
 | Doublon exact | `doublon : ligne identique à la ligne 5` | `None` |
 | Même étudiant et même question | `doublon : même étudiant et même question avec une note différente (déjà présent ligne 10)` | `Note` |
 | Incohérence | `incohérence : la question Q01 est décrite ailleurs comme Python / Boucles / Note_Max 4.0` | `Question_ID` |
-| Fichier rejeté | message de la `ValueError` (ex. `Colonne(s) obligatoire(s) manquante(s) : Note_Max.`) | `None` |
+| Fichier rejeté | message de la `ValueError` (ex. `Aucune colonne de notes n'a été trouvée dans le fichier.`) | `None` |
+| Information estimée (barème, matière, notion) | `avertissement : barème non indiqué, estimé d'après la meilleure note obtenue (Q1 → 4, …)` | `Note_Max`, `Matiere` ou `Notion` ; `ligne` = `None` |
 
 Pour un fichier au format large, `ligne` est la ligne de l'étudiant et `colonne`
 contient le `Question_ID` concerné, quel que soit le motif.

@@ -86,3 +86,9 @@ def test_boucles_seule_notion_a_revoir_sur_sample_data():
     assert resultat[["Notion", "Matiere"]].values.tolist() == [["Boucles", "Python"]]
     assert resultat["Difficulte_collective"].tolist() == [True]
     assert 0.20 <= resultat["Taux_maitrise"].iloc[0] <= 0.35
+
+
+def test_notion_non_renseignee_jamais_a_revoir(df_mini):
+    # Sans notions dans le fichier, aucune notion n'est inventée
+    df = df_mini.assign(Notion=perf.VALEUR_NON_RENSEIGNEE)
+    assert perf.notions_to_review(df).empty

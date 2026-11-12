@@ -24,37 +24,47 @@ fichiers Excel) et `pytest`. Ce bloc n'utilise ni Streamlit ni LLM.
 
 ## Fichiers acceptés
 
-L'application accepte des fichiers **.csv** ou **.xlsx**. Pour un CSV, le séparateur
-(`,` ou `;`) et l'encodage (UTF-8 ou Latin-1) sont détectés automatiquement, et la
-virgule décimale (`2,5`) est acceptée.
+Le professeur importe **son fichier tel qu'il est**, en **.csv** ou **.xlsx** : aucun
+format ni nom de colonne n'est imposé. Le programme reconnaît automatiquement
+l'organisation du tableau.
 
-**Format long** : une ligne par réponse d'un étudiant à une question.
+| Ce qui est reconnu | Exemples |
+|---|---|
+| Séparateur et encodage d'un CSV | `,` `;` ou tabulation ; UTF-8 ou Latin-1 ; virgule décimale `2,5` |
+| Ligne d'en-tête | même avec un titre ou des lignes vides au-dessus du tableau |
+| Rôle des colonnes, d'après leur nom (accents et majuscules ignorés) | `Élève`, `N° anonymat`, `Identifiant` → étudiant ; `Matière`, `Module` → matière ; `Question`, `Exercice` → question ; `Compétence`, `Chapitre` → notion ; `Note obtenue`, `Points` → note ; `Barème`, `Note max` → barème |
+| Colonnes inutiles, ignorées | `Nom`, `Prénom`, `Classe`, `Total`, `Moyenne`, `Rang`, `Appréciation`… |
+| Forme du tableau | une ligne par réponse (format long) ou une ligne par étudiant et une colonne par question (format large) |
+| Questions d'un tableau large | toute colonne qui contient surtout des nombres (`Q1`, `Ex 3`, `Exercice 2`…) |
+| Barème dans un tableau large | dans l'en-tête (`Q1 (/4)`, `Ex2 sur 5`, `Ex3 - 2 pts`) ou dans une ligne « Barème » |
+| Notion ou matière dans un tableau large | ligne « Notion » ou « Matière » sous l'en-tête |
+| Notes particulières | `3/4` (note et barème), `abs` ou `-` (absence = case vide) |
 
-| Etudiant_ID | Matiere | Question_ID | Notion | Note | Note_Max |
-|---|---|---|---|---|---|
-| E001 | Python | Q01 | Variables | 3 | 4 |
+Si aucune colonne ne porte un nom d'identifiant, la première colonne est prise
+comme identifiant de l'étudiant.
 
-**Format large** : une ligne par étudiant, une colonne par question. Ce format
-exige un fichier de correspondance.
+**Fichier de correspondance** (facultatif) : une ligne par question, avec une
+colonne de questions et au moins une colonne parmi matière, notion et barème
+(noms reconnus de la même façon). Il complète les informations absentes du fichier
+de notes ; le fichier de notes reste prioritaire.
 
-| Etudiant_ID | Q01 | Q02 | Q03 |
-|---|---|---|---|
-| E001 | 3 | 1,5 | 4 |
+### Ce qui ne se devine pas
 
-**Fichier de correspondance** (facultatif pour le format long) : une ligne par
-question, avec les colonnes `Question_ID`, `Matiere`, `Notion`, `Note_Max`. Il
-complète les colonnes absentes du fichier de notes. Si une colonne existe dans les
-deux fichiers, le fichier de notes est prioritaire.
+| Information absente de tous les fichiers | Ce que fait le programme |
+|---|---|
+| Barème d'une question | estimé d'après la meilleure note obtenue, arrondie à l'entier supérieur |
+| Matière | toutes les questions sont regroupées dans la matière « Non renseignée » |
+| Notion | notion « Non renseignée » : l'analyse par question fonctionne, mais aucune notion à revoir n'est signalée (aucune notion n'est inventée) |
 
-Le format est détecté automatiquement : un fichier avec `Etudiant_ID` mais sans
-`Question_ID` ni `Note` est lu comme un fichier large.
+Chaque cas produit un **avertissement** dans `erreurs` (`ligne` = `None`, motif
+commençant par « avertissement : ») qui explique comment obtenir un calcul complet.
 
 ### Ce qui est rejeté
 
 | Rejet | Cas |
 |---|---|
-| Fichier entier | extension non acceptée ; fichier vide ou illisible ; colonne obligatoire manquante ; format large sans correspondance ; correspondance sans l'une de ses 4 colonnes |
-| Ligne seule | valeur manquante ; note non numérique ; note négative ; Note_Max ≤ 0 ; Note > Note_Max ; doublon ; incohérence (même question avec une autre matière, notion ou Note_Max) ; question absente de la correspondance |
+| Fichier entier | extension non acceptée ; fichier vide ou illisible ; aucune colonne de notes ; correspondance sans matière, notion ni barème |
+| Ligne seule | valeur manquante ou absence ; note non numérique ; note négative ; Note_Max ≤ 0 ; Note > Note_Max ; doublon ; incohérence (même question avec une autre matière, notion ou Note_Max) ; question absente de la correspondance |
 
 Chaque ligne rejetée produit un message avec le numéro de ligne tel que le
 professeur le voit dans son fichier (en-tête = ligne 1), la colonne et le motif, par
@@ -71,7 +81,7 @@ from modules.pipeline import run_analysis
 
 resultats = run_analysis("data/sample_data.csv")
 
-# Format large : le fichier de correspondance est obligatoire
+# Avec un fichier de correspondance (matière, notion, barème de chaque question)
 resultats = run_analysis("data/sample_data_large.xlsx", "data/correspondance_questions.csv")
 ```
 
@@ -86,8 +96,8 @@ avec `st.file_uploader` (objet `UploadedFile` de Streamlit).
 | Clé | Type | Contenu |
 |---|---|---|
 | `statut` | str | `"ok"` ou `"erreur"` |
-| `resume_import` | dict | `lignes_acceptees`, `lignes_rejetees` |
-| `erreurs` | list[dict] | une erreur par ligne rejetée : `ligne`, `colonne`, `motif` |
+| `resume_import` | dict | `lignes_acceptees`, `lignes_rejetees` (les avertissements ne sont pas comptés) |
+| `erreurs` | list[dict] | d'abord les avertissements de l'import (`ligne` = `None`), puis une erreur par ligne rejetée : `ligne`, `colonne`, `motif` |
 | `df_propre` | DataFrame | données validées + colonne `Taux` – **jamais envoyé au LLM** |
 | `stats_generales` | dict | `nb_etudiants`, `moyenne_classe`, `mediane`, `min`, `max`, `taux_reussite`, `taux_echec` |
 | `moyennes_etudiants` | DataFrame | `Etudiant_ID`, `Moyenne`, `Admis` |
