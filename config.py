@@ -53,7 +53,7 @@ MAX_HISTORY_TURNS: int = int(os.getenv("MAX_HISTORY_TURNS", "10"))
 # (utilisés par recommendations.py)
 # ─────────────────────────────────────────
 # En dessous de ce taux, une notion est considérée comme non maîtrisée
-SEUIL_MAITRISE: float = float(os.getenv("SEUIL_MAITRISE", "0.60"))
+SEUIL_MAITRISE: float = float(os.getenv("SEUIL_MAITRISE", "0.5"))   # CDC : 0.5
 
 # En dessous de ce taux, une question est considérée comme "faible"
 SEUIL_QUESTION_FAIBLE: float = float(os.getenv("SEUIL_QUESTION_FAIBLE", "0.50"))
