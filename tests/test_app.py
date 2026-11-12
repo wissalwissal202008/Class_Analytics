@@ -84,3 +84,46 @@ def test_fichier_rejete_affiche_le_motif():
     assert not at.exception
     assert "Colonne(s) obligatoire(s) manquante(s) : Note_Max." in at.error[0].value
     assert not at.tabs
+
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+
+def test_avertissements_separes_des_lignes_rejetees():
+    """Fichier large sans correspondance : 3 avertissements, 0 ligne rejetée."""
+    from modules.pipeline import run_analysis
+
+    resultats = run_analysis(DATA / "test_files" / "large_sans_correspondance.csv")
+    at = _app(resultats=resultats, nom_source="large.csv")
+    assert not at.exception
+    # Pas de bandeau orange ni de détail des lignes rejetées : rien n'a été rejeté
+    assert not at.warning
+    assert "**0** lignes rejetées" in at.success[0].value
+    assert "Voir le détail des lignes rejetées" not in [e.label for e in at.expander]
+    infos = " ".join(i.value for i in at.info)
+    assert "Barème non indiqué" in infos
+    # Notions absentes : on ne dit pas qu'aucune notion n'est sous le seuil
+    assert "Notions non indiquées" in infos
+    assert all("Aucune notion" not in s.value for s in at.success)
+
+
+def test_rejet_affiche_la_vraie_cause_pas_l_avertissement():
+    erreurs = [
+        {"ligne": None, "colonne": "Note_Max",
+         "motif": "avertissement : barème non indiqué, estimé d'après la meilleure note."},
+        {"ligne": 3, "colonne": "Note", "motif": "valeur manquante dans la colonne Note"},
+        {"ligne": None, "colonne": None, "motif": "Aucune ligne valide dans le fichier."},
+    ]
+    at = _app(erreurs_import=erreurs)
+    assert not at.exception
+    assert "Ligne 3, colonne Note : valeur manquante dans la colonne Note" in at.error[0].value
+    assert "avertissement" not in at.error[0].value.lower()
+    assert any("Barème non indiqué" in i.value for i in at.info)
+
+
+def test_accueil_n_impose_plus_de_format():
+    at = _app()
+    texte = " ".join(m.value for m in at.markdown)
+    assert "tel qu'il est" in texte
+    assert "facultatif" in texte
+    assert "Format attendu" not in texte

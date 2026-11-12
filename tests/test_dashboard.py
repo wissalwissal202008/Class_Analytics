@@ -63,3 +63,32 @@ def test_normaliser_recommandation_chiffre_numerique_ou_texte_seul():
     rec = dashboard.normaliser_recommandation("Revoir les jointures (42 %).")
     assert rec["texte"] == "Revoir les jointures (42 %)."
     assert rec["notion"] is None
+
+
+AVERT_NOTION = {"ligne": None, "colonne": "Notion",
+                "motif": "avertissement : notions non indiquées : les notions à revoir "
+                         "ne peuvent pas être calculées."}
+ERREUR_LIGNE = {"ligne": 4, "colonne": "Note",
+                "motif": "Note supérieure à Note_Max (6.0 > 5.0)"}
+
+
+def test_separer_avertissements_et_lignes_rejetees():
+    avertissements, rejets = dashboard.separer_erreurs([AVERT_NOTION, ERREUR_LIGNE])
+    assert avertissements == [AVERT_NOTION]
+    assert rejets == [ERREUR_LIGNE]
+    assert dashboard.separer_erreurs(None) == ([], [])
+
+
+def test_textes_des_messages():
+    assert dashboard.texte_avertissement(AVERT_NOTION).startswith("Notions non indiquées")
+    assert dashboard.texte_erreur(ERREUR_LIGNE) == (
+        "Ligne 4, colonne Note : Note supérieure à Note_Max (6.0 > 5.0)"
+    )
+    assert dashboard.texte_erreur({"ligne": None, "colonne": None, "motif": "Fichier vide."}) \
+        == "Fichier vide."
+
+
+def test_notions_absentes():
+    assert dashboard.notions_absentes({"erreurs": [AVERT_NOTION, ERREUR_LIGNE]})
+    assert not dashboard.notions_absentes({"erreurs": [ERREUR_LIGNE]})
+    assert not dashboard.notions_absentes(FAKE_RESULTS)

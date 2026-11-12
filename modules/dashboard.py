@@ -99,6 +99,65 @@ def formater(valeur, style: str) -> str:
     return str(valeur)
 
 
+PREFIXE_AVERTISSEMENT = "avertissement :"
+
+
+def _motif(erreur) -> str:
+    return str(erreur.get("motif", "")) if isinstance(erreur, dict) else str(erreur)
+
+
+def est_avertissement(erreur) -> bool:
+    """Vrai si l'élément de ``erreurs`` est un avertissement de l'import.
+
+    Le pipeline place au début de ``erreurs`` les informations qu'il a dû
+    estimer (barème, matière, notion) : motif « avertissement : … ». Ce ne
+    sont pas des lignes rejetées.
+    """
+    return _motif(erreur).strip().lower().startswith(PREFIXE_AVERTISSEMENT)
+
+
+def separer_erreurs(erreurs) -> tuple[list, list]:
+    """Sépare ``erreurs`` en (avertissements, vraies erreurs), ordre conservé."""
+    erreurs = list(erreurs or [])
+    avertissements = [e for e in erreurs if est_avertissement(e)]
+    rejets = [e for e in erreurs if not est_avertissement(e)]
+    return avertissements, rejets
+
+
+def texte_avertissement(erreur) -> str:
+    """Motif d'un avertissement sans le préfixe, avec une majuscule."""
+    texte = _motif(erreur).strip()[len(PREFIXE_AVERTISSEMENT):].strip()
+    return texte[:1].upper() + texte[1:]
+
+
+def texte_erreur(erreur) -> str:
+    """Motif d'une erreur, précédé de sa ligne et de sa colonne si elles existent."""
+    if not isinstance(erreur, dict):
+        return str(erreur)
+    lieu = []
+    if erreur.get("ligne") is not None:
+        lieu.append(f"ligne {erreur['ligne']}")
+    if erreur.get("colonne") is not None:
+        lieu.append(f"colonne {erreur['colonne']}")
+    motif = _motif(erreur)
+    if not lieu:
+        return motif
+    lieu = ", ".join(lieu)
+    return f"{lieu[:1].upper()}{lieu[1:]} : {motif}"
+
+
+def notions_absentes(resultats: dict | None) -> bool:
+    """Vrai si le fichier n'indique pas les notions (avertissement sur la colonne Notion)."""
+    avertissements, _ = separer_erreurs((resultats or {}).get(CLES["erreurs"]))
+    return any(isinstance(a, dict) and a.get("colonne") == "Notion" for a in avertissements)
+
+
+MESSAGE_NOTIONS_ABSENTES = (
+    "**Notions non indiquées** : ajoutez un fichier de correspondance (ou une colonne "
+    "« Notion » dans votre fichier) pour savoir quelles notions revoir."
+)
+
+
 def table_erreurs(erreurs) -> pd.DataFrame:
     """Met les erreurs d'import ``{ligne, colonne, motif}`` sous forme de table."""
     table = pd.DataFrame(list(erreurs or []), columns=["ligne", "colonne", "motif"])
@@ -153,30 +212,48 @@ def _afficher_table(df: pd.DataFrame, index: bool = False) -> None:
 # --------------------------------------------------------------------------
 # Import
 # --------------------------------------------------------------------------
+def _afficher_avertissements(avertissements: list) -> None:
+    """Informations estimées par l'import (barème, matière, notion) : bandeau bleu."""
+    if not avertissements:
+        return
+    lignes = "\n".join(f"- {texte_avertissement(a)}" for a in avertissements)
+    st.info(f"**À savoir sur ce fichier**\n\n{lignes}", icon="ℹ️")
+
+
 def afficher_rejet(erreurs) -> None:
-    """Fichier rejeté par le pipeline (statut « erreur ») : motifs en clair."""
-    erreurs = list(erreurs or [])
-    motifs = [e.get("motif", str(e)) if isinstance(e, dict) else str(e) for e in erreurs]
-    st.error("**Le fichier a été rejeté.** " + (motifs[0] if motifs else ""), icon="🚫")
-    if len(erreurs) > 1:
-        with st.expander(f"Voir les {len(erreurs)} erreurs"):
-            st.dataframe(table_erreurs(erreurs), hide_index=True, width="stretch")
+    """Fichier rejeté par le pipeline (statut « erreur ») : la vraie cause en premier.
+
+    Les avertissements (au début de ``erreurs``) ne sont jamais présentés comme
+    la cause du rejet.
+    """
+    avertissements, rejets = separer_erreurs(erreurs)
+    cause = texte_erreur(rejets[0]) if rejets else "Le fichier n'a pas pu être analysé."
+    st.error(f"**Le fichier a été rejeté.** {cause}", icon="🚫")
+    if len(rejets) > 1:
+        with st.expander(f"Voir les {len(rejets)} erreurs"):
+            st.dataframe(table_erreurs(rejets), hide_index=True, width="stretch")
+    _afficher_avertissements(avertissements)
 
 
 def afficher_resume_import(resultats: dict) -> None:
-    """Résumé de l'import : lignes acceptées et lignes rejetées avec leur motif."""
+    """Résumé de l'import : lignes acceptées, lignes rejetées et avertissements.
+
+    Les avertissements ne sont pas des lignes rejetées : ils s'affichent à part,
+    dans un bandeau d'information.
+    """
     resume = obtenir(resultats, "resume") or {}
-    erreurs = obtenir(resultats, "erreurs") or []
+    avertissements, rejets = separer_erreurs(obtenir(resultats, "erreurs"))
     acceptees = resume.get("lignes_acceptees", "—")
-    rejetees = resume.get("lignes_rejetees", len(erreurs))
+    rejetees = resume.get("lignes_rejetees", len(rejets))
 
     message = f"**{acceptees}** lignes acceptées · **{rejetees}** lignes rejetées"
-    if not erreurs:
+    if rejets:
+        st.warning(message, icon="⚠️")
+        with st.expander("Voir le détail des lignes rejetées"):
+            st.dataframe(table_erreurs(rejets), hide_index=True, width="stretch")
+    else:
         st.success(message, icon="✅")
-        return
-    st.warning(message, icon="⚠️")
-    with st.expander("Voir le détail des lignes rejetées"):
-        st.dataframe(table_erreurs(erreurs), hide_index=True, width="stretch")
+    _afficher_avertissements(avertissements)
 
 
 # --------------------------------------------------------------------------
@@ -217,6 +294,10 @@ def afficher_graphiques(resultats: dict) -> None:
         _graphique(viz.plot_maitrise_notions, notions, "notions")
         return
     notions = obtenir(resultats, "notions_a_revoir")
+    if (notions is None or len(notions) == 0) and notions_absentes(resultats):
+        # Les notions ne sont pas « bonnes » : elles sont absentes du fichier.
+        st.info(MESSAGE_NOTIONS_ABSENTES, icon="ℹ️")
+        return
     if notions is None or len(notions) == 0:
         st.success(
             f"Aucune notion sous le seuil de maîtrise ({config.SEUIL_MAITRISE:.0%}).",
@@ -245,11 +326,23 @@ def _graphique(fonction: Callable, df, cle: str, **options) -> None:
 # --------------------------------------------------------------------------
 # Recommandations
 # --------------------------------------------------------------------------
-def afficher_recommandations(recommandations: list | None, erreur: str | None = None) -> None:
-    """Une carte par notion à revoir : chiffre justificatif, constat, cause, action."""
+def afficher_recommandations(
+    recommandations: list | None,
+    erreur: str | None = None,
+    notions_inconnues: bool = False,
+) -> None:
+    """Une carte par notion à revoir : chiffre justificatif, constat, cause, action.
+
+    ``notions_inconnues`` : le fichier n'indique pas les notions ; dans ce cas
+    l'absence de recommandation ne veut pas dire que tout est maîtrisé.
+    """
     st.caption(AVERTISSEMENT_RECOS)
     if erreur:
         st.error(f"Les recommandations n'ont pas pu être générées : {erreur}")
+        return
+    if notions_inconnues:
+        st.info(MESSAGE_NOTIONS_ABSENTES, icon="ℹ️")
+    if not recommandations and notions_inconnues:
         return
     if not recommandations:
         st.success(
@@ -361,24 +454,24 @@ def afficher_accueil() -> None:
     """Écran d'accueil tant qu'aucun fichier n'a été importé."""
     st.title("Class Analytics")
     st.markdown(
-        "Importez un fichier de notes anonymisées (CSV ou Excel) dans la barre "
-        "latérale. L'application le valide, calcule les indicateurs de la classe, "
-        "repère les questions et les notions les moins réussies, puis l'agent "
-        "propose des recommandations de remédiation."
+        "Importez le fichier de notes de votre classe **tel qu'il est** (CSV ou Excel) "
+        "dans la barre latérale. L'application le valide, calcule les indicateurs de "
+        "la classe, repère les questions et les notions les moins réussies, puis "
+        "l'agent propose des recommandations de remédiation."
     )
-    st.markdown("##### Format attendu : une ligne par réponse d'un étudiant à une question")
-    st.dataframe(
-        pd.DataFrame(
-            {
-                "Colonne": list(config.COLONNES_REQUISES),
-                "Type": ["texte", "texte", "texte", "texte", "nombre ≥ 0", "nombre > 0"],
-                "Exemple": ["E001", "Python", "Q01", "Boucles", "3", "4"],
-            }
-        ),
-        hide_index=True,
+    st.markdown("##### Votre fichier n'a pas besoin d'un format particulier")
+    st.markdown(
+        "- **Une ligne par réponse**, ou **une ligne par étudiant** avec une colonne "
+        "par question (Q1, Ex 2…).\n"
+        "- Les colonnes sont reconnues d'après leur nom : *Élève*, *N° anonymat*, "
+        "*Question*, *Exercice*, *Notion*, *Compétence*, *Note*, *Barème*…\n"
+        "- Les colonnes inutiles (*Nom*, *Total*, *Moyenne*, *Rang*…) sont ignorées.\n"
+        "- Le barème peut être dans l'en-tête, par exemple « Q1 (/4) »."
     )
-    st.caption(
-        "La note doit être comprise entre 0 et Note_Max. Un fichier au format large "
-        "(une colonne par question) est aussi accepté avec son fichier de "
-        "correspondance des questions."
+    st.markdown("##### Fichier de correspondance (facultatif)")
+    st.markdown(
+        "Une ligne par question avec sa matière, sa notion et/ou son barème. "
+        "Ajoutez-le seulement si ces informations ne sont pas dans votre fichier : "
+        "l'application vous dira ce qui manque."
     )
+    st.caption("Utilisez uniquement des résultats anonymisés.")

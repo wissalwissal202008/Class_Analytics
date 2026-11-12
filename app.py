@@ -95,13 +95,14 @@ def barre_laterale() -> None:
         st.title("📊 Class Analytics")
         fichier = st.file_uploader(
             "Fichier de notes (CSV ou Excel)", type=["csv", "xlsx"],
-            help="Format long : une ligne par réponse (Etudiant_ID, Matiere, "
-                 "Question_ID, Notion, Note, Note_Max).",
+            help="Votre fichier tel qu'il est : une ligne par réponse, ou une ligne "
+                 "par étudiant avec une colonne par question. Les colonnes sont "
+                 "reconnues automatiquement.",
         )
         correspondance = st.file_uploader(
             "Correspondance des questions (facultatif)", type=["csv", "xlsx"],
-            help="Uniquement pour un fichier au format large (une colonne par "
-                 "question) : Question_ID, Matiere, Notion, Note_Max.",
+            help="Une ligne par question avec sa matière, sa notion et/ou son "
+                 "barème, si ces informations ne sont pas dans le fichier de notes.",
         )
         demo = st.button(
             "Utiliser le jeu de démonstration", width="stretch",
@@ -165,7 +166,9 @@ def main() -> None:
         dashboard.afficher_indicateurs(dashboard.obtenir(resultats, "stats"))
         dashboard.afficher_graphiques(resultats)
     with onglets[1]:
-        dashboard.afficher_recommandations(recos, etat.get("erreur_recos"))
+        dashboard.afficher_recommandations(
+            recos, etat.get("erreur_recos"), dashboard.notions_absentes(resultats)
+        )
         if st.button("Régénérer les recommandations"):
             etat.update(recommandations=None, erreur_recos=None)
             st.rerun()
