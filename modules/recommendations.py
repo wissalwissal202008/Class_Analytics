@@ -3,15 +3,12 @@ modules/recommendations.py – Recommandations pédagogiques de secours et valid
 
 Responsable : Douaa – Couche 3 (Agent IA) du projet Class Analytics.
 
-Ce module fournit :
-    - fallback_recommendations() : génère des recommandations sans LLM, à partir
-      de règles Python simples et des seuils définis dans config.py.
-    - validate_recommendation()  : vérifie qu'une recommandation ne contient pas
-      d'information inventée (garde-fou anti-hallucination).
-
-Dépendances :
-    - config.py     : seuils SEUIL_MAITRISE et SEUIL_QUESTION_FAIBLE.
-    - Aucun LLM n'est utilisé dans ce module.
+Corrections CDC 4.4.6 :
+    - Clés résultats : stats_generales (au lieu de statistiques_generales),
+                       par_matiere (au lieu de matieres).
+    - Colonnes DataFrames Wissal en majuscules : Notion, Matiere,
+      Taux_maitrise, Question_ID, Taux_reussite.
+    - Accès aux champs avec fallback majuscule/minuscule pour compatibilité.
 """
 
 import logging
@@ -21,19 +18,27 @@ import config
 
 logger = logging.getLogger(__name__)
 
+REQUIRED_FIELDS: list[str] = [
+    "notion", "matiere", "constat", "chiffre",
+    "cause_possible", "action", "source",
+]
+
+
 # ─────────────────────────────────────────────────────────────────────────────
-# Schéma attendu pour une recommandation
+# Utilitaire interne : accès insensible à la casse
 # ─────────────────────────────────────────────────────────────────────────────
 
-REQUIRED_FIELDS: list[str] = [
-    "notion",
-    "matiere",
-    "constat",
-    "chiffre",
-    "cause_possible",
-    "action",
-    "source",
-]
+def _get(d: dict, *keys: str, default: Any = None) -> Any:
+    """
+    Récupère une valeur dans un dict en essayant plusieurs variantes de clé.
+    Gère les colonnes Wissal en majuscules ET les clés tests en minuscules.
+
+    Exemple : _get(notion, "notion", "Notion") → fonctionne dans les deux cas.
+    """
+    for k in keys:
+        if k in d:
+            return d[k]
+    return default
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -44,36 +49,34 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
     """
     Génère des recommandations pédagogiques sans utiliser de LLM.
 
-    Utilise des règles Python simples basées sur :
-        - Les notions dont le taux de maîtrise < config.SEUIL_MAITRISE.
-        - Les questions dont le taux de réussite < config.SEUIL_QUESTION_FAIBLE.
-
-    Les seuils sont lus depuis config.py (jamais redéfinis ici).
+    Compatible avec les colonnes Wissal (majuscules) et les tests (minuscules).
+    Seuils lus depuis config.py (SEUIL_MAITRISE = 0.5 selon CDC).
 
     Paramètre :
-        resultats – dictionnaire retourné par run_analysis().
+        resultats – dict retourné par run_analysis().
 
     Returns :
-        Liste de recommandations au format dict, avec "source": "regles".
+        Liste de recommandations avec "source": "regles".
     """
     recommandations: list[dict[str, Any]] = []
 
     # ── 1. Notions à revoir ──────────────────────────────────────────────────
-    notions = resultats.get("notions_a_revoir", [])
+    notions_raw = resultats.get("notions_a_revoir", [])
+    # Convertir DataFrame si nécessaire
+    notions = notions_raw.to_dict("records") if hasattr(notions_raw, "to_dict") else notions_raw
+
     for notion in notions:
-        taux_brut = notion.get("taux_maitrise", 1.0)
-        # Accepte un taux entre 0 et 1 ou entre 0 et 100
+        # Accès insensible à la casse (Wissal = majuscules, tests = minuscules)
+        taux_brut = _get(notion, "Taux_maitrise", "taux_maitrise", default=1.0)
         taux = taux_brut if taux_brut <= 1.0 else taux_brut / 100.0
 
         if taux >= config.SEUIL_MAITRISE:
-            # La notion est suffisamment maîtrisée : on ne génère pas de reco
             continue
 
         taux_pct = round(taux * 100, 1)
-        nom_notion = notion.get("notion", "notion inconnue")
-        matiere = notion.get("matiere", "matière inconnue")
+        nom_notion = _get(notion, "Notion", "notion", default="notion inconnue")
+        matiere = _get(notion, "Matiere", "matiere", default="matière inconnue")
 
-        # Choix de l'action selon le niveau de maîtrise
         if taux < 0.30:
             action = (
                 f"Organiser une séance de remédiation complète sur « {nom_notion} » "
@@ -95,52 +98,49 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
             "matiere": matiere,
             "constat": (
                 f"Le taux de maîtrise de la notion « {nom_notion} » en {matiere} "
-                f"est de {taux_pct} %, ce qui est en dessous du seuil de "
+                f"est de {taux_pct} %, en dessous du seuil de "
                 f"{round(config.SEUIL_MAITRISE * 100)} %."
             ),
             "chiffre": f"{taux_pct} %",
             "cause_possible": (
                 f"Les étudiants pourraient rencontrer des difficultés à comprendre "
-                f"les concepts fondamentaux de « {nom_notion} ». "
-                f"Des lacunes dans les prérequis sont possibles."
+                f"les concepts fondamentaux de « {nom_notion} »."
             ),
             "action": action,
             "source": "regles",
         }
         recommandations.append(reco)
-        logger.debug("Reco (règles) générée : notion=%s, taux=%.1f%%", nom_notion, taux_pct)
+        logger.debug("Reco (règles) : notion=%s, taux=%.1f%%", nom_notion, taux_pct)
 
     # ── 2. Questions particulièrement faibles ────────────────────────────────
-    questions = resultats.get("questions_faibles", [])
-    # On collecte les notions déjà traitées pour éviter les doublons
+    questions_raw = resultats.get("questions_faibles", [])
+    questions = questions_raw.to_dict("records") if hasattr(questions_raw, "to_dict") else questions_raw
+
     notions_deja_traitees: set[str] = {r["notion"] for r in recommandations}
 
     for question in questions:
-        taux_brut = question.get("taux_reussite", 1.0)
+        taux_brut = _get(question, "Taux_reussite", "taux_reussite", default=1.0)
         taux = taux_brut if taux_brut <= 1.0 else taux_brut / 100.0
 
         if taux >= config.SEUIL_QUESTION_FAIBLE:
             continue
 
-        question_id = question.get("id", "?")
-        nom_notion = question.get("notion", "")
-        matiere = question.get("matiere", "matière inconnue")
+        question_id = _get(question, "Question_ID", "id", default="?")
+        nom_notion = _get(question, "Notion", "notion", default="")
+        matiere = _get(question, "Matiere", "matiere", default="matière inconnue")
         taux_pct = round(taux * 100, 1)
 
-        # Si la notion est déjà couverte par une reco "notion", on ajoute juste
-        # une note spécifique à la question sans dupliquer.
         reco_question: dict[str, Any] = {
             "notion": nom_notion if nom_notion else f"Question {question_id}",
             "matiere": matiere,
             "constat": (
                 f"La question {question_id} présente un taux de réussite de {taux_pct} %, "
-                f"nettement en dessous du seuil attendu de "
-                f"{round(config.SEUIL_QUESTION_FAIBLE * 100)} %."
+                f"en dessous du seuil de {round(config.SEUIL_QUESTION_FAIBLE * 100)} %."
             ),
             "chiffre": f"{taux_pct} %",
             "cause_possible": (
-                f"Les étudiants pourraient avoir du mal à mobiliser les connaissances "
-                f"nécessaires pour répondre à ce type de question."
+                "Les étudiants pourraient avoir du mal à mobiliser les connaissances "
+                "nécessaires pour ce type de question."
             ),
             "action": (
                 f"Proposer des exercices ciblés similaires à la question {question_id} "
@@ -149,16 +149,10 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
             "source": "regles",
         }
 
-        # N'ajouter que si la notion n'est pas déjà couverte
         cle_notion = reco_question["notion"]
         if cle_notion not in notions_deja_traitees:
             recommandations.append(reco_question)
             notions_deja_traitees.add(cle_notion)
-            logger.debug("Reco (règles) générée pour question : id=%s, taux=%.1f%%",
-                         question_id, taux_pct)
-
-    if not recommandations:
-        logger.info("Aucune recommandation de secours générée : tous les taux sont au-dessus des seuils.")
 
     return recommandations
 
@@ -172,25 +166,12 @@ def validate_recommendation(
     resultats: dict[str, Any],
 ) -> bool:
     """
-    Vérifie qu'une recommandation est valide et ne contient pas d'information inventée.
+    Vérifie qu'une recommandation est valide et sans information inventée.
 
-    Contrôles effectués :
-        1. Présence de tous les champs obligatoires.
-        2. Aucun champ obligatoire n'est vide ou None.
-        3. La notion citée existe dans les résultats (notions_a_revoir OU questions_faibles).
-        4. La matière citée correspond aux données disponibles.
-        5. Le chiffre annoncé se retrouve dans les données numériques des résultats.
-
-    Paramètres :
-        reco      – dict représentant une recommandation à valider.
-        resultats – dict retourné par run_analysis().
-
-    Returns :
-        True  si la recommandation est valide.
-        False si un contrôle échoue (un log WARNING est émis pour chaque échec).
+    Compatible avec les colonnes Wissal (majuscules) et tests (minuscules).
     """
 
-    # ── Contrôle 1 : champs obligatoires présents ────────────────────────────
+    # ── Contrôle 1 : champs obligatoires ────────────────────────────────────
     for field in REQUIRED_FIELDS:
         if field not in reco:
             logger.warning("validate_recommendation : champ manquant '%s'.", field)
@@ -203,76 +184,57 @@ def validate_recommendation(
     matiere_citee = str(reco["matiere"]).strip()
     chiffre_cite = str(reco["chiffre"]).strip()
 
-    # ── Construction des index à partir des résultats ────────────────────────
-    notions_connues: list[dict[str, Any]] = resultats.get("notions_a_revoir", [])
-    questions_connues: list[dict[str, Any]] = resultats.get("questions_faibles", [])
-    matieres_connues: list[dict[str, Any]] = resultats.get("matieres", [])
+    # ── Construction des index valides (majuscules ET minuscules) ────────────
+    def _extract_set(lst: list, *keys: str) -> set[str]:
+        result = set()
+        raw = lst.to_dict("records") if hasattr(lst, "to_dict") else lst
+        for item in raw:
+            for k in keys:
+                val = item.get(k)
+                if val:
+                    result.add(str(val).strip().lower())
+        return result
 
-    # Ensemble des notions valides (insensible à la casse)
-    notions_valides: set[str] = {
-        str(n.get("notion", "")).strip().lower()
-        for n in notions_connues
-        if n.get("notion")
-    }
-    # On ajoute aussi les notions associées aux questions faibles
-    notions_valides |= {
-        str(q.get("notion", "")).strip().lower()
-        for q in questions_connues
-        if q.get("notion")
-    }
+    notions_connues = resultats.get("notions_a_revoir", [])
+    questions_connues = resultats.get("questions_faibles", [])
+    matieres_connues = resultats.get("par_matiere", resultats.get("matieres", []))
 
-    # Ensemble des matières valides
-    matieres_valides: set[str] = {
-        str(m.get("matiere", "")).strip().lower()
-        for m in matieres_connues
-        if m.get("matiere")
-    }
-    # On enrichit avec les matières présentes dans les notions et questions
-    matieres_valides |= {
-        str(n.get("matiere", "")).strip().lower()
-        for n in notions_connues
-        if n.get("matiere")
-    }
-    matieres_valides |= {
-        str(q.get("matiere", "")).strip().lower()
-        for q in questions_connues
-        if q.get("matiere")
-    }
+    notions_valides = (
+        _extract_set(notions_connues, "Notion", "notion")
+        | _extract_set(questions_connues, "Notion", "notion")
+    )
+    matieres_valides = (
+        _extract_set(matieres_connues, "Matiere", "matiere")
+        | _extract_set(notions_connues, "Matiere", "matiere")
+        | _extract_set(questions_connues, "Matiere", "matiere")
+    )
 
-    # ── Contrôle 2 : la notion existe dans les données ───────────────────────
+    # ── Contrôle 2 : notion existe dans les données ──────────────────────────
     if notions_valides and notion_citee.lower() not in notions_valides:
         logger.warning(
-            "validate_recommendation : notion '%s' absente des résultats. "
-            "Notions disponibles : %s",
-            notion_citee,
-            notions_valides,
+            "validate_recommendation : notion '%s' absente. Connues : %s",
+            notion_citee, notions_valides,
         )
         return False
 
-    # ── Contrôle 3 : la matière correspond aux données ───────────────────────
+    # ── Contrôle 3 : matière correspond aux données ──────────────────────────
     if matieres_valides and matiere_citee.lower() not in matieres_valides:
         logger.warning(
-            "validate_recommendation : matière '%s' absente des résultats. "
-            "Matières disponibles : %s",
-            matiere_citee,
-            matieres_valides,
+            "validate_recommendation : matière '%s' absente. Connues : %s",
+            matiere_citee, matieres_valides,
         )
         return False
 
-    # ── Contrôle 4 : le chiffre se retrouve dans les données numériques ──────
-    # On extrait le nombre du chiffre cité (ex. "32 %" → 32.0)
+    # ── Contrôle 4 : chiffre vérifiable dans les résultats ──────────────────
     chiffre_num = _extraire_nombre(chiffre_cite)
     if chiffre_num is not None:
         if not _chiffre_dans_resultats(chiffre_num, resultats):
             logger.warning(
-                "validate_recommendation : le chiffre '%s' (%.1f) ne se retrouve "
-                "pas dans les résultats disponibles.",
+                "validate_recommendation : chiffre '%s' introuvable dans les données.",
                 chiffre_cite,
-                chiffre_num,
             )
             return False
 
-    logger.debug("validate_recommendation : recommandation valide pour notion='%s'.", notion_citee)
     return True
 
 
@@ -281,13 +243,7 @@ def validate_recommendation(
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _extraire_nombre(chaine: str) -> float | None:
-    """
-    Extrait la première valeur numérique d'une chaîne.
-    Exemple : "32 %" → 32.0,  "0.32" → 0.32
-    Retourne None si aucun nombre n'est trouvé.
-    """
     import re
-    # Cherche un nombre décimal ou entier dans la chaîne
     match = re.search(r"(\d+(?:[.,]\d+)?)", chaine.replace(",", "."))
     if match:
         try:
@@ -298,17 +254,9 @@ def _extraire_nombre(chaine: str) -> float | None:
 
 
 def _chiffre_dans_resultats(valeur: float, resultats: dict[str, Any]) -> bool:
-    """
-    Vérifie qu'une valeur numérique se retrouve (approximativement) dans les
-    données agrégées des résultats.
-
-    La comparaison est arrondie à ±0.6 pour tolérer les conversions
-    de format (ex. 0.32 ↔ 32 %).
-    """
     TOLERANCE = 0.6
 
     def _valeurs_numeriques(obj: Any) -> list[float]:
-        """Parcourt récursivement un objet et collecte toutes les valeurs numériques."""
         nums: list[float] = []
         if isinstance(obj, (int, float)):
             nums.append(float(obj))
@@ -318,15 +266,14 @@ def _chiffre_dans_resultats(valeur: float, resultats: dict[str, Any]) -> bool:
         elif isinstance(obj, (list, tuple)):
             for item in obj:
                 nums.extend(_valeurs_numeriques(item))
+        elif hasattr(obj, "to_dict"):
+            for item in obj.to_dict("records"):
+                nums.extend(_valeurs_numeriques(item))
         return nums
 
-    toutes_valeurs = _valeurs_numeriques(resultats)
-
-    for v in toutes_valeurs:
-        # Comparaison directe
+    for v in _valeurs_numeriques(resultats):
         if abs(v - valeur) <= TOLERANCE:
             return True
-        # Comparaison après conversion pourcentage ↔ décimal
         if abs(v * 100 - valeur) <= TOLERANCE:
             return True
         if abs(v / 100 - valeur) <= TOLERANCE:
