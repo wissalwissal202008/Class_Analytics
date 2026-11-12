@@ -11,6 +11,7 @@ Les taux sont des fractions entre 0 et 1 (4 décimales), les moyennes sur 20 (2 
 import pandas as pd
 
 import config
+from modules.import_data import VALEUR_NON_RENSEIGNEE
 
 COLONNES_NOTIONS = ["Notion", "Matiere", "Taux_maitrise", "Nb_questions", "Difficulte_collective"]
 
@@ -85,7 +86,9 @@ def notions_to_review(df: pd.DataFrame) -> pd.DataFrame:
         .agg(Taux_maitrise=("Reussi", "mean"), Nb_questions=("Question_ID", "nunique"))
     )
     # Le filtre utilise le taux exact, l'arrondi ne sert qu'à l'affichage
-    a_revoir = notions[notions["Taux_maitrise"] < config.SEUIL_MAITRISE].copy()
+    # Une notion « Non renseignée » n'est pas une vraie notion : elle n'est jamais signalée
+    connue = notions["Notion"] != VALEUR_NON_RENSEIGNEE
+    a_revoir = notions[connue & (notions["Taux_maitrise"] < config.SEUIL_MAITRISE)].copy()
     a_revoir["Taux_maitrise"] = a_revoir["Taux_maitrise"].round(4)
     a_revoir["Nb_questions"] = a_revoir["Nb_questions"].astype(int)
     a_revoir["Difficulte_collective"] = (a_revoir["Nb_questions"] >= config.MIN_QUESTIONS_DIFFICULTE).astype(bool)

@@ -103,16 +103,37 @@ def test_lignes_rejetees_comptees():
     assert resultat["resume_import"] == {"lignes_acceptees": 8, "lignes_rejetees": 4}
 
 
+# ── Fichiers de professeurs incomplets : acceptés avec avertissements
+
+def test_fichier_large_sans_correspondance_analyse(resultat_csv):
+    resultat = run_analysis(TEST_FILES / "large_sans_correspondance.csv")
+    assert resultat["statut"] == "ok"
+    assert resultat["resume_import"] == {"lignes_acceptees": 60, "lignes_rejetees": 0}  # avertissements non comptés
+    avertissements = [e for e in resultat["erreurs"] if e["motif"].startswith("avertissement : ")]
+    assert {e["colonne"] for e in avertissements} == {"Note_Max", "Matiere", "Notion"}
+    assert all(e["ligne"] is None for e in avertissements)
+    assert len(resultat["questions_faibles"]) == 5
+    assert resultat["notions_a_revoir"].empty  # aucune notion inventée
+    assert list(resultat["notions_a_revoir"].columns) == list(resultat_csv["notions_a_revoir"].columns)
+
+
 # ── Fichiers rejetés : statut "erreur", aucune exception
 
-@pytest.mark.parametrize("fichier, correspondance, extrait", [
-    (TEST_FILES / "colonne_manquante.csv", None, "Note_Max"),
-    (TEST_FILES / "large_sans_correspondance.csv", None, "correspondance"),
-    (TEST_FILES / "large_sans_correspondance.csv", TEST_FILES / "correspondance_incomplete.csv", "Notion"),
-    (DATA / "README_dataset.md", None, "Extension"),
+def _fichier(tmp_path, nom, texte):
+    chemin = tmp_path / nom
+    chemin.write_text(texte, encoding="utf-8")
+    return chemin
+
+
+@pytest.mark.parametrize("nom, texte, avec_correspondance, extrait", [
+    ("notes.md", "texte", False, "Extension"),
+    ("vide.csv", "", False, "vide"),
+    ("liste.csv", "Etudiant,Classe\nE1,BTS1\n", False, "Aucune colonne de notes"),
+    ("notes.csv", "Etudiant,Q1\nE1,3\n", True, "incomplet"),
 ])
-def test_fichier_rejete(fichier, correspondance, extrait):
-    resultat = run_analysis(fichier, correspondance)
+def test_fichier_rejete(tmp_path, nom, texte, avec_correspondance, extrait):
+    correspondance = _fichier(tmp_path, "corresp.csv", "Question,Commentaire\nQ1,x\n") if avec_correspondance else None
+    resultat = run_analysis(_fichier(tmp_path, nom, texte), correspondance)
     assert resultat["statut"] == "erreur"
     assert list(resultat) == list(FAKE_RESULTS)
     assert resultat["resume_import"] == {"lignes_acceptees": 0, "lignes_rejetees": 0}

@@ -33,28 +33,33 @@ def run_analysis(fichier, fichier_correspondance=None) -> dict:
     Paramètres :
         fichier : fichier de notes (chemin str/Path ou UploadedFile Streamlit).
         fichier_correspondance : fichier de correspondance des questions
-            (optionnel, obligatoire pour le format large).
+            (optionnel : matière, notion et/ou barème de chaque question).
 
     Retour :
         dict avec les clés statut, resume_import, erreurs, df_propre,
         stats_generales, moyennes_etudiants, par_matiere, questions_faibles,
         notions_a_revoir. Si le fichier est rejeté ou si aucune ligne n'est
         valide : statut = "erreur" et les clés d'analyse valent None.
+        "erreurs" commence par les avertissements de l'import (ligne = None,
+        motif commençant par « avertissement : »), puis une erreur par ligne
+        rejetée ; lignes_rejetees ne compte que ces dernières.
         df_propre ne doit jamais être envoyé au LLM.
     """
     try:
-        df_propre, erreurs = clean_data(load_file(fichier, fichier_correspondance))
+        df_brut = load_file(fichier, fichier_correspondance)
+        avertissements = df_brut.attrs.get("avertissements", [])
+        df_propre, erreurs = clean_data(df_brut)
     except ValueError as erreur:
         return _error_result([{"ligne": None, "colonne": None, "motif": str(erreur)}], lignes_rejetees=0)
 
     if df_propre.empty:
         message = {"ligne": None, "colonne": None, "motif": "Aucune ligne valide dans le fichier."}
-        return _error_result(erreurs + [message], lignes_rejetees=len(erreurs))
+        return _error_result(avertissements + erreurs + [message], lignes_rejetees=len(erreurs))
 
     return {
         "statut": "ok",
         "resume_import": {"lignes_acceptees": len(df_propre), "lignes_rejetees": len(erreurs)},
-        "erreurs": erreurs,
+        "erreurs": avertissements + erreurs,
         "df_propre": df_propre,
         "stats_generales": stats.general_stats(df_propre),
         "moyennes_etudiants": stats.student_averages(df_propre),

@@ -29,9 +29,17 @@ def _motifs(erreurs):
 
 # ── Fichiers de data/test_files
 
-def test_colonne_manquante_rejette_le_fichier():
-    with pytest.raises(ValueError, match="Note_Max"):
-        clean_data(load_file(TEST_FILES / "colonne_manquante.csv"))
+def test_colonne_note_max_absente_bareme_estime():
+    # Pas de Note_Max ni de correspondance : barème = meilleure note, arrondie au-dessus
+    propre, erreurs = clean_data(load_file(TEST_FILES / "colonne_manquante.csv"))
+    assert erreurs == [] and len(propre) == 10
+    assert propre.groupby("Question_ID")["Note_Max"].first().to_dict() == {"Q01": 4.0, "Q02": 3.0}
+
+
+def test_colonne_note_absente_rejette_le_fichier():
+    df = pd.DataFrame({"Etudiant_ID": ["E1"], "Question_ID": ["Q1"], "Matiere": ["Python"], "Notion": ["Boucles"]})
+    with pytest.raises(ValueError, match="Note"):
+        clean_data(df)
 
 
 def test_note_superieure_max():
