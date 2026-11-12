@@ -3,3 +3,7 @@ pandas==3.0.2
 numpy==2.4.3
 openpyxl==3.1.5
 pytest==9.2.0
+
+# ── Interface & tableau de bord (Aya)
+streamlit>=1.50
+plotly>=6.0
