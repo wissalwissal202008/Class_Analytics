@@ -1,0 +1,721 @@
+Etudiant_ID,Matiere,Question_ID,Notion,Note,Note_Max
+E001,Python,Q01,Variables,3.5,4.0
+E001,Python,Q02,Variables,2.5,3.0
+E001,Python,Q03,Boucles,2.0,5.0
+E001,Python,Q04,Boucles,1.5,4.0
+E001,Python,Q05,Fonctions,1.0,2.0
+E001,Python,Q06,Fonctions,3.0,5.0
+E001,Mathématiques,Q07,Fractions,2.0,3.0
+E001,Mathématiques,Q08,Fractions,3.5,4.0
+E001,Mathématiques,Q09,Équations,4.0,5.0
+E001,Mathématiques,Q10,Équations,1.0,2.0
+E001,Mathématiques,Q11,Probabilités,3.0,4.0
+E001,Mathématiques,Q12,Probabilités,1.5,3.0
+E001,Bases de données,Q13,Modélisation,2.5,4.0
+E001,Bases de données,Q14,Modélisation,4.0,5.0
+E001,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E001,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E001,Bases de données,Q17,Jointures,2.0,4.0
+E001,Bases de données,Q18,Jointures,3.0,5.0
+E002,Python,Q01,Variables,3.0,4.0
+E002,Python,Q02,Variables,2.5,3.0
+E002,Python,Q03,Boucles,1.5,5.0
+E002,Python,Q04,Boucles,1.5,4.0
+E002,Python,Q05,Fonctions,1.0,2.0
+E002,Python,Q06,Fonctions,2.5,5.0
+E002,Mathématiques,Q07,Fractions,2.5,3.0
+E002,Mathématiques,Q08,Fractions,3.5,4.0
+E002,Mathématiques,Q09,Équations,3.5,5.0
+E002,Mathématiques,Q10,Équations,1.5,2.0
+E002,Mathématiques,Q11,Probabilités,2.5,4.0
+E002,Mathématiques,Q12,Probabilités,1.5,3.0
+E002,Bases de données,Q13,Modélisation,3.0,4.0
+E002,Bases de données,Q14,Modélisation,4.5,5.0
+E002,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E002,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E002,Bases de données,Q17,Jointures,1.0,4.0
+E002,Bases de données,Q18,Jointures,3.5,5.0
+E003,Python,Q01,Variables,3.0,4.0
+E003,Python,Q02,Variables,2.0,3.0
+E003,Python,Q03,Boucles,2.5,5.0
+E003,Python,Q04,Boucles,0.5,4.0
+E003,Python,Q05,Fonctions,1.5,2.0
+E003,Python,Q06,Fonctions,4.0,5.0
+E003,Mathématiques,Q07,Fractions,3.0,3.0
+E003,Mathématiques,Q08,Fractions,2.5,4.0
+E003,Mathématiques,Q09,Équations,3.0,5.0
+E003,Mathématiques,Q10,Équations,1.5,2.0
+E003,Mathématiques,Q11,Probabilités,3.0,4.0
+E003,Mathématiques,Q12,Probabilités,2.0,3.0
+E003,Bases de données,Q13,Modélisation,2.5,4.0
+E003,Bases de données,Q14,Modélisation,4.0,5.0
+E003,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E003,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E003,Bases de données,Q17,Jointures,2.5,4.0
+E003,Bases de données,Q18,Jointures,3.0,5.0
+E004,Python,Q01,Variables,3.0,4.0
+E004,Python,Q02,Variables,2.0,3.0
+E004,Python,Q03,Boucles,3.0,5.0
+E004,Python,Q04,Boucles,2.5,4.0
+E004,Python,Q05,Fonctions,1.5,2.0
+E004,Python,Q06,Fonctions,4.0,5.0
+E004,Mathématiques,Q07,Fractions,2.0,3.0
+E004,Mathématiques,Q08,Fractions,3.0,4.0
+E004,Mathématiques,Q09,Équations,4.0,5.0
+E004,Mathématiques,Q10,Équations,1.5,2.0
+E004,Mathématiques,Q11,Probabilités,3.0,4.0
+E004,Mathématiques,Q12,Probabilités,2.5,3.0
+E004,Bases de données,Q13,Modélisation,4.0,4.0
+E004,Bases de données,Q14,Modélisation,4.5,5.0
+E004,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E004,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E004,Bases de données,Q17,Jointures,2.0,4.0
+E004,Bases de données,Q18,Jointures,4.0,5.0
+E005,Python,Q01,Variables,2.5,4.0
+E005,Python,Q02,Variables,3.0,3.0
+E005,Python,Q03,Boucles,1.5,5.0
+E005,Python,Q04,Boucles,1.5,4.0
+E005,Python,Q05,Fonctions,1.5,2.0
+E005,Python,Q06,Fonctions,2.5,5.0
+E005,Mathématiques,Q07,Fractions,2.5,3.0
+E005,Mathématiques,Q08,Fractions,3.0,4.0
+E005,Mathématiques,Q09,Équations,4.0,5.0
+E005,Mathématiques,Q10,Équations,1.0,2.0
+E005,Mathématiques,Q11,Probabilités,3.0,4.0
+E005,Mathématiques,Q12,Probabilités,1.0,3.0
+E005,Bases de données,Q13,Modélisation,3.0,4.0
+E005,Bases de données,Q14,Modélisation,5.0,5.0
+E005,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E005,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E005,Bases de données,Q17,Jointures,2.5,4.0
+E005,Bases de données,Q18,Jointures,2.5,5.0
+E006,Python,Q01,Variables,1.5,4.0
+E006,Python,Q02,Variables,2.0,3.0
+E006,Python,Q03,Boucles,1.0,5.0
+E006,Python,Q04,Boucles,1.5,4.0
+E006,Python,Q05,Fonctions,1.0,2.0
+E006,Python,Q06,Fonctions,4.5,5.0
+E006,Mathématiques,Q07,Fractions,1.5,3.0
+E006,Mathématiques,Q08,Fractions,2.5,4.0
+E006,Mathématiques,Q09,Équations,4.0,5.0
+E006,Mathématiques,Q10,Équations,1.0,2.0
+E006,Mathématiques,Q11,Probabilités,2.5,4.0
+E006,Mathématiques,Q12,Probabilités,2.0,3.0
+E006,Bases de données,Q13,Modélisation,1.5,4.0
+E006,Bases de données,Q14,Modélisation,3.5,5.0
+E006,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E006,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E006,Bases de données,Q17,Jointures,1.5,4.0
+E006,Bases de données,Q18,Jointures,2.0,5.0
+E007,Python,Q01,Variables,4.0,4.0
+E007,Python,Q02,Variables,2.5,3.0
+E007,Python,Q03,Boucles,3.0,5.0
+E007,Python,Q04,Boucles,2.5,4.0
+E007,Python,Q05,Fonctions,1.5,2.0
+E007,Python,Q06,Fonctions,4.5,5.0
+E007,Mathématiques,Q07,Fractions,2.5,3.0
+E007,Mathématiques,Q08,Fractions,3.0,4.0
+E007,Mathématiques,Q09,Équations,5.0,5.0
+E007,Mathématiques,Q10,Équations,2.0,2.0
+E007,Mathématiques,Q11,Probabilités,2.5,4.0
+E007,Mathématiques,Q12,Probabilités,2.5,3.0
+E007,Bases de données,Q13,Modélisation,3.0,4.0
+E007,Bases de données,Q14,Modélisation,5.0,5.0
+E007,Bases de données,Q15,Requêtes SQL,3.0,3.0
+E007,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E007,Bases de données,Q17,Jointures,3.5,4.0
+E007,Bases de données,Q18,Jointures,4.5,5.0
+E008,Python,Q01,Variables,3.5,4.0
+E008,Python,Q02,Variables,3.0,3.0
+E008,Python,Q03,Boucles,2.0,5.0
+E008,Python,Q04,Boucles,1.5,4.0
+E008,Python,Q05,Fonctions,1.5,2.0
+E008,Python,Q06,Fonctions,3.0,5.0
+E008,Mathématiques,Q07,Fractions,2.5,3.0
+E008,Mathématiques,Q08,Fractions,3.5,4.0
+E008,Mathématiques,Q09,Équations,4.0,5.0
+E008,Mathématiques,Q10,Équations,2.0,2.0
+E008,Mathématiques,Q11,Probabilités,2.5,4.0
+E008,Mathématiques,Q12,Probabilités,2.5,3.0
+E008,Bases de données,Q13,Modélisation,3.0,4.0
+E008,Bases de données,Q14,Modélisation,5.0,5.0
+E008,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E008,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E008,Bases de données,Q17,Jointures,2.0,4.0
+E008,Bases de données,Q18,Jointures,4.0,5.0
+E009,Python,Q01,Variables,2.5,4.0
+E009,Python,Q02,Variables,2.0,3.0
+E009,Python,Q03,Boucles,2.0,5.0
+E009,Python,Q04,Boucles,1.5,4.0
+E009,Python,Q05,Fonctions,1.0,2.0
+E009,Python,Q06,Fonctions,2.0,5.0
+E009,Mathématiques,Q07,Fractions,1.5,3.0
+E009,Mathématiques,Q08,Fractions,3.0,4.0
+E009,Mathématiques,Q09,Équations,3.5,5.0
+E009,Mathématiques,Q10,Équations,1.0,2.0
+E009,Mathématiques,Q11,Probabilités,2.0,4.0
+E009,Mathématiques,Q12,Probabilités,1.5,3.0
+E009,Bases de données,Q13,Modélisation,2.0,4.0
+E009,Bases de données,Q14,Modélisation,3.0,5.0
+E009,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E009,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E009,Bases de données,Q17,Jointures,2.5,4.0
+E009,Bases de données,Q18,Jointures,3.0,5.0
+E010,Python,Q01,Variables,3.5,4.0
+E010,Python,Q02,Variables,2.5,3.0
+E010,Python,Q03,Boucles,1.0,5.0
+E010,Python,Q04,Boucles,1.5,4.0
+E010,Python,Q05,Fonctions,1.5,2.0
+E010,Python,Q06,Fonctions,4.0,5.0
+E010,Mathématiques,Q07,Fractions,2.5,3.0
+E010,Mathématiques,Q08,Fractions,4.0,4.0
+E010,Mathématiques,Q09,Équations,4.0,5.0
+E010,Mathématiques,Q10,Équations,2.0,2.0
+E010,Mathématiques,Q11,Probabilités,3.0,4.0
+E010,Mathématiques,Q12,Probabilités,2.0,3.0
+E010,Bases de données,Q13,Modélisation,3.0,4.0
+E010,Bases de données,Q14,Modélisation,4.5,5.0
+E010,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E010,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E010,Bases de données,Q17,Jointures,2.5,4.0
+E010,Bases de données,Q18,Jointures,3.5,5.0
+E011,Python,Q01,Variables,4.0,4.0
+E011,Python,Q02,Variables,1.0,3.0
+E011,Python,Q03,Boucles,2.0,5.0
+E011,Python,Q04,Boucles,0.5,4.0
+E011,Python,Q05,Fonctions,1.0,2.0
+E011,Python,Q06,Fonctions,4.0,5.0
+E011,Mathématiques,Q07,Fractions,2.0,3.0
+E011,Mathématiques,Q08,Fractions,2.0,4.0
+E011,Mathématiques,Q09,Équations,2.5,5.0
+E011,Mathématiques,Q10,Équations,1.5,2.0
+E011,Mathématiques,Q11,Probabilités,1.5,4.0
+E011,Mathématiques,Q12,Probabilités,1.5,3.0
+E011,Bases de données,Q13,Modélisation,2.5,4.0
+E011,Bases de données,Q14,Modélisation,2.5,5.0
+E011,Bases de données,Q15,Requêtes SQL,3.0,3.0
+E011,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E011,Bases de données,Q17,Jointures,1.0,4.0
+E011,Bases de données,Q18,Jointures,3.0,5.0
+E012,Python,Q01,Variables,2.0,4.0
+E012,Python,Q02,Variables,2.5,3.0
+E012,Python,Q03,Boucles,1.0,5.0
+E012,Python,Q04,Boucles,1.5,4.0
+E012,Python,Q05,Fonctions,1.5,2.0
+E012,Python,Q06,Fonctions,4.0,5.0
+E012,Mathématiques,Q07,Fractions,1.5,3.0
+E012,Mathématiques,Q08,Fractions,2.5,4.0
+E012,Mathématiques,Q09,Équations,3.0,5.0
+E012,Mathématiques,Q10,Équations,1.0,2.0
+E012,Mathématiques,Q11,Probabilités,3.0,4.0
+E012,Mathématiques,Q12,Probabilités,2.0,3.0
+E012,Bases de données,Q13,Modélisation,1.5,4.0
+E012,Bases de données,Q14,Modélisation,4.0,5.0
+E012,Bases de données,Q15,Requêtes SQL,3.0,3.0
+E012,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E012,Bases de données,Q17,Jointures,1.5,4.0
+E012,Bases de données,Q18,Jointures,2.5,5.0
+E013,Python,Q01,Variables,3.5,4.0
+E013,Python,Q02,Variables,2.0,3.0
+E013,Python,Q03,Boucles,2.5,5.0
+E013,Python,Q04,Boucles,2.0,4.0
+E013,Python,Q05,Fonctions,1.0,2.0
+E013,Python,Q06,Fonctions,3.5,5.0
+E013,Mathématiques,Q07,Fractions,0.5,3.0
+E013,Mathématiques,Q08,Fractions,2.0,4.0
+E013,Mathématiques,Q09,Équations,3.5,5.0
+E013,Mathématiques,Q10,Équations,1.0,2.0
+E013,Mathématiques,Q11,Probabilités,3.5,4.0
+E013,Mathématiques,Q12,Probabilités,1.0,3.0
+E013,Bases de données,Q13,Modélisation,2.5,4.0
+E013,Bases de données,Q14,Modélisation,3.5,5.0
+E013,Bases de données,Q15,Requêtes SQL,3.0,3.0
+E013,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E013,Bases de données,Q17,Jointures,3.0,4.0
+E013,Bases de données,Q18,Jointures,3.0,5.0
+E014,Python,Q01,Variables,1.0,4.0
+E014,Python,Q02,Variables,1.5,3.0
+E014,Python,Q03,Boucles,1.0,5.0
+E014,Python,Q04,Boucles,0.5,4.0
+E014,Python,Q05,Fonctions,1.0,2.0
+E014,Python,Q06,Fonctions,2.0,5.0
+E014,Mathématiques,Q07,Fractions,1.5,3.0
+E014,Mathématiques,Q08,Fractions,2.0,4.0
+E014,Mathématiques,Q09,Équations,3.5,5.0
+E014,Mathématiques,Q10,Équations,0.5,2.0
+E014,Mathématiques,Q11,Probabilités,2.5,4.0
+E014,Mathématiques,Q12,Probabilités,0.0,3.0
+E014,Bases de données,Q13,Modélisation,1.5,4.0
+E014,Bases de données,Q14,Modélisation,2.5,5.0
+E014,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E014,Bases de données,Q16,Requêtes SQL,0.5,2.0
+E014,Bases de données,Q17,Jointures,1.5,4.0
+E014,Bases de données,Q18,Jointures,1.5,5.0
+E015,Python,Q01,Variables,1.5,4.0
+E015,Python,Q02,Variables,2.0,3.0
+E015,Python,Q03,Boucles,1.0,5.0
+E015,Python,Q04,Boucles,0.5,4.0
+E015,Python,Q05,Fonctions,1.0,2.0
+E015,Python,Q06,Fonctions,2.5,5.0
+E015,Mathématiques,Q07,Fractions,2.0,3.0
+E015,Mathématiques,Q08,Fractions,2.5,4.0
+E015,Mathématiques,Q09,Équations,1.5,5.0
+E015,Mathématiques,Q10,Équations,1.0,2.0
+E015,Mathématiques,Q11,Probabilités,2.0,4.0
+E015,Mathématiques,Q12,Probabilités,1.5,3.0
+E015,Bases de données,Q13,Modélisation,2.0,4.0
+E015,Bases de données,Q14,Modélisation,2.5,5.0
+E015,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E015,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E015,Bases de données,Q17,Jointures,2.0,4.0
+E015,Bases de données,Q18,Jointures,2.0,5.0
+E016,Python,Q01,Variables,2.5,4.0
+E016,Python,Q02,Variables,2.5,3.0
+E016,Python,Q03,Boucles,2.0,5.0
+E016,Python,Q04,Boucles,2.0,4.0
+E016,Python,Q05,Fonctions,1.5,2.0
+E016,Python,Q06,Fonctions,3.0,5.0
+E016,Mathématiques,Q07,Fractions,2.0,3.0
+E016,Mathématiques,Q08,Fractions,2.5,4.0
+E016,Mathématiques,Q09,Équations,3.5,5.0
+E016,Mathématiques,Q10,Équations,1.0,2.0
+E016,Mathématiques,Q11,Probabilités,2.0,4.0
+E016,Mathématiques,Q12,Probabilités,2.0,3.0
+E016,Bases de données,Q13,Modélisation,2.0,4.0
+E016,Bases de données,Q14,Modélisation,4.5,5.0
+E016,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E016,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E016,Bases de données,Q17,Jointures,3.0,4.0
+E016,Bases de données,Q18,Jointures,3.5,5.0
+E017,Python,Q01,Variables,2.5,4.0
+E017,Python,Q02,Variables,2.0,3.0
+E017,Python,Q03,Boucles,1.5,5.0
+E017,Python,Q04,Boucles,0.5,4.0
+E017,Python,Q05,Fonctions,1.0,2.0
+E017,Python,Q06,Fonctions,2.5,5.0
+E017,Mathématiques,Q07,Fractions,2.0,3.0
+E017,Mathématiques,Q08,Fractions,2.0,4.0
+E017,Mathématiques,Q09,Équations,2.0,5.0
+E017,Mathématiques,Q10,Équations,1.0,2.0
+E017,Mathématiques,Q11,Probabilités,2.0,4.0
+E017,Mathématiques,Q12,Probabilités,1.0,3.0
+E017,Bases de données,Q13,Modélisation,1.5,4.0
+E017,Bases de données,Q14,Modélisation,3.0,5.0
+E017,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E017,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E017,Bases de données,Q17,Jointures,1.5,4.0
+E017,Bases de données,Q18,Jointures,2.5,5.0
+E018,Python,Q01,Variables,2.0,4.0
+E018,Python,Q02,Variables,1.5,3.0
+E018,Python,Q03,Boucles,1.5,5.0
+E018,Python,Q04,Boucles,1.5,4.0
+E018,Python,Q05,Fonctions,1.5,2.0
+E018,Python,Q06,Fonctions,4.5,5.0
+E018,Mathématiques,Q07,Fractions,2.5,3.0
+E018,Mathématiques,Q08,Fractions,3.0,4.0
+E018,Mathématiques,Q09,Équations,3.5,5.0
+E018,Mathématiques,Q10,Équations,1.0,2.0
+E018,Mathématiques,Q11,Probabilités,2.5,4.0
+E018,Mathématiques,Q12,Probabilités,1.5,3.0
+E018,Bases de données,Q13,Modélisation,3.0,4.0
+E018,Bases de données,Q14,Modélisation,3.0,5.0
+E018,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E018,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E018,Bases de données,Q17,Jointures,2.5,4.0
+E018,Bases de données,Q18,Jointures,3.5,5.0
+E019,Python,Q01,Variables,2.5,4.0
+E019,Python,Q02,Variables,1.5,3.0
+E019,Python,Q03,Boucles,1.5,5.0
+E019,Python,Q04,Boucles,1.0,4.0
+E019,Python,Q05,Fonctions,1.0,2.0
+E019,Python,Q06,Fonctions,2.5,5.0
+E019,Mathématiques,Q07,Fractions,1.5,3.0
+E019,Mathématiques,Q08,Fractions,2.5,4.0
+E019,Mathématiques,Q09,Équations,4.0,5.0
+E019,Mathématiques,Q10,Équations,1.5,2.0
+E019,Mathématiques,Q11,Probabilités,3.0,4.0
+E019,Mathématiques,Q12,Probabilités,1.0,3.0
+E019,Bases de données,Q13,Modélisation,3.0,4.0
+E019,Bases de données,Q14,Modélisation,3.0,5.0
+E019,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E019,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E019,Bases de données,Q17,Jointures,1.5,4.0
+E019,Bases de données,Q18,Jointures,2.0,5.0
+E020,Python,Q01,Variables,1.0,4.0
+E020,Python,Q02,Variables,1.5,3.0
+E020,Python,Q03,Boucles,0.5,5.0
+E020,Python,Q04,Boucles,1.0,4.0
+E020,Python,Q05,Fonctions,1.0,2.0
+E020,Python,Q06,Fonctions,4.0,5.0
+E020,Mathématiques,Q07,Fractions,2.0,3.0
+E020,Mathématiques,Q08,Fractions,1.5,4.0
+E020,Mathématiques,Q09,Équations,2.0,5.0
+E020,Mathématiques,Q10,Équations,1.0,2.0
+E020,Mathématiques,Q11,Probabilités,1.0,4.0
+E020,Mathématiques,Q12,Probabilités,2.0,3.0
+E020,Bases de données,Q13,Modélisation,2.5,4.0
+E020,Bases de données,Q14,Modélisation,2.0,5.0
+E020,Bases de données,Q15,Requêtes SQL,1.0,3.0
+E020,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E020,Bases de données,Q17,Jointures,1.5,4.0
+E020,Bases de données,Q18,Jointures,3.0,5.0
+E021,Python,Q01,Variables,2.5,4.0
+E021,Python,Q02,Variables,2.5,3.0
+E021,Python,Q03,Boucles,3.0,5.0
+E021,Python,Q04,Boucles,2.5,4.0
+E021,Python,Q05,Fonctions,1.5,2.0
+E021,Python,Q06,Fonctions,4.5,5.0
+E021,Mathématiques,Q07,Fractions,2.0,3.0
+E021,Mathématiques,Q08,Fractions,3.5,4.0
+E021,Mathématiques,Q09,Équations,4.5,5.0
+E021,Mathématiques,Q10,Équations,2.0,2.0
+E021,Mathématiques,Q11,Probabilités,3.5,4.0
+E021,Mathématiques,Q12,Probabilités,2.0,3.0
+E021,Bases de données,Q13,Modélisation,2.5,4.0
+E021,Bases de données,Q14,Modélisation,5.0,5.0
+E021,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E021,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E021,Bases de données,Q17,Jointures,4.0,4.0
+E021,Bases de données,Q18,Jointures,4.0,5.0
+E022,Python,Q01,Variables,3.5,4.0
+E022,Python,Q02,Variables,2.0,3.0
+E022,Python,Q03,Boucles,3.5,5.0
+E022,Python,Q04,Boucles,2.5,4.0
+E022,Python,Q05,Fonctions,1.0,2.0
+E022,Python,Q06,Fonctions,4.0,5.0
+E022,Mathématiques,Q07,Fractions,2.0,3.0
+E022,Mathématiques,Q08,Fractions,3.5,4.0
+E022,Mathématiques,Q09,Équations,2.5,5.0
+E022,Mathématiques,Q10,Équations,1.5,2.0
+E022,Mathématiques,Q11,Probabilités,3.0,4.0
+E022,Mathématiques,Q12,Probabilités,1.0,3.0
+E022,Bases de données,Q13,Modélisation,2.0,4.0
+E022,Bases de données,Q14,Modélisation,1.5,5.0
+E022,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E022,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E022,Bases de données,Q17,Jointures,3.0,4.0
+E022,Bases de données,Q18,Jointures,3.0,5.0
+E023,Python,Q01,Variables,3.5,4.0
+E023,Python,Q02,Variables,1.5,3.0
+E023,Python,Q03,Boucles,0.5,5.0
+E023,Python,Q04,Boucles,1.5,4.0
+E023,Python,Q05,Fonctions,1.5,2.0
+E023,Python,Q06,Fonctions,3.5,5.0
+E023,Mathématiques,Q07,Fractions,1.0,3.0
+E023,Mathématiques,Q08,Fractions,2.5,4.0
+E023,Mathématiques,Q09,Équations,2.5,5.0
+E023,Mathématiques,Q10,Équations,1.5,2.0
+E023,Mathématiques,Q11,Probabilités,2.5,4.0
+E023,Mathématiques,Q12,Probabilités,1.5,3.0
+E023,Bases de données,Q13,Modélisation,2.5,4.0
+E023,Bases de données,Q14,Modélisation,2.5,5.0
+E023,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E023,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E023,Bases de données,Q17,Jointures,2.0,4.0
+E023,Bases de données,Q18,Jointures,3.5,5.0
+E024,Python,Q01,Variables,1.5,4.0
+E024,Python,Q02,Variables,1.0,3.0
+E024,Python,Q03,Boucles,1.0,5.0
+E024,Python,Q04,Boucles,0.5,4.0
+E024,Python,Q05,Fonctions,1.0,2.0
+E024,Python,Q06,Fonctions,1.5,5.0
+E024,Mathématiques,Q07,Fractions,2.5,3.0
+E024,Mathématiques,Q08,Fractions,2.0,4.0
+E024,Mathématiques,Q09,Équations,2.0,5.0
+E024,Mathématiques,Q10,Équations,1.0,2.0
+E024,Mathématiques,Q11,Probabilités,1.5,4.0
+E024,Mathématiques,Q12,Probabilités,1.0,3.0
+E024,Bases de données,Q13,Modélisation,2.5,4.0
+E024,Bases de données,Q14,Modélisation,3.0,5.0
+E024,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E024,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E024,Bases de données,Q17,Jointures,1.5,4.0
+E024,Bases de données,Q18,Jointures,0.5,5.0
+E025,Python,Q01,Variables,1.5,4.0
+E025,Python,Q02,Variables,2.5,3.0
+E025,Python,Q03,Boucles,3.0,5.0
+E025,Python,Q04,Boucles,1.0,4.0
+E025,Python,Q05,Fonctions,1.5,2.0
+E025,Python,Q06,Fonctions,3.5,5.0
+E025,Mathématiques,Q07,Fractions,3.0,3.0
+E025,Mathématiques,Q08,Fractions,3.0,4.0
+E025,Mathématiques,Q09,Équations,3.0,5.0
+E025,Mathématiques,Q10,Équations,1.0,2.0
+E025,Mathématiques,Q11,Probabilités,1.0,4.0
+E025,Mathématiques,Q12,Probabilités,1.5,3.0
+E025,Bases de données,Q13,Modélisation,2.0,4.0
+E025,Bases de données,Q14,Modélisation,2.0,5.0
+E025,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E025,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E025,Bases de données,Q17,Jointures,3.0,4.0
+E025,Bases de données,Q18,Jointures,3.5,5.0
+E026,Python,Q01,Variables,3.0,4.0
+E026,Python,Q02,Variables,2.5,3.0
+E026,Python,Q03,Boucles,2.0,5.0
+E026,Python,Q04,Boucles,1.0,4.0
+E026,Python,Q05,Fonctions,2.0,2.0
+E026,Python,Q06,Fonctions,4.0,5.0
+E026,Mathématiques,Q07,Fractions,1.5,3.0
+E026,Mathématiques,Q08,Fractions,2.5,4.0
+E026,Mathématiques,Q09,Équations,3.0,5.0
+E026,Mathématiques,Q10,Équations,1.0,2.0
+E026,Mathématiques,Q11,Probabilités,3.0,4.0
+E026,Mathématiques,Q12,Probabilités,2.5,3.0
+E026,Bases de données,Q13,Modélisation,2.0,4.0
+E026,Bases de données,Q14,Modélisation,4.0,5.0
+E026,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E026,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E026,Bases de données,Q17,Jointures,2.0,4.0
+E026,Bases de données,Q18,Jointures,2.5,5.0
+E027,Python,Q01,Variables,2.0,4.0
+E027,Python,Q02,Variables,1.5,3.0
+E027,Python,Q03,Boucles,1.5,5.0
+E027,Python,Q04,Boucles,1.0,4.0
+E027,Python,Q05,Fonctions,1.0,2.0
+E027,Python,Q06,Fonctions,2.0,5.0
+E027,Mathématiques,Q07,Fractions,1.5,3.0
+E027,Mathématiques,Q08,Fractions,2.5,4.0
+E027,Mathématiques,Q09,Équations,3.0,5.0
+E027,Mathématiques,Q10,Équations,1.0,2.0
+E027,Mathématiques,Q11,Probabilités,2.0,4.0
+E027,Mathématiques,Q12,Probabilités,1.5,3.0
+E027,Bases de données,Q13,Modélisation,1.0,4.0
+E027,Bases de données,Q14,Modélisation,3.0,5.0
+E027,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E027,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E027,Bases de données,Q17,Jointures,1.5,4.0
+E027,Bases de données,Q18,Jointures,1.0,5.0
+E028,Python,Q01,Variables,2.0,4.0
+E028,Python,Q02,Variables,2.0,3.0
+E028,Python,Q03,Boucles,2.5,5.0
+E028,Python,Q04,Boucles,1.0,4.0
+E028,Python,Q05,Fonctions,1.5,2.0
+E028,Python,Q06,Fonctions,2.5,5.0
+E028,Mathématiques,Q07,Fractions,2.0,3.0
+E028,Mathématiques,Q08,Fractions,2.0,4.0
+E028,Mathématiques,Q09,Équations,3.0,5.0
+E028,Mathématiques,Q10,Équations,1.5,2.0
+E028,Mathématiques,Q11,Probabilités,2.0,4.0
+E028,Mathématiques,Q12,Probabilités,1.5,3.0
+E028,Bases de données,Q13,Modélisation,3.5,4.0
+E028,Bases de données,Q14,Modélisation,3.0,5.0
+E028,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E028,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E028,Bases de données,Q17,Jointures,3.0,4.0
+E028,Bases de données,Q18,Jointures,4.5,5.0
+E029,Python,Q01,Variables,1.0,4.0
+E029,Python,Q02,Variables,1.5,3.0
+E029,Python,Q03,Boucles,2.0,5.0
+E029,Python,Q04,Boucles,1.0,4.0
+E029,Python,Q05,Fonctions,1.5,2.0
+E029,Python,Q06,Fonctions,2.5,5.0
+E029,Mathématiques,Q07,Fractions,2.0,3.0
+E029,Mathématiques,Q08,Fractions,2.5,4.0
+E029,Mathématiques,Q09,Équations,4.0,5.0
+E029,Mathématiques,Q10,Équations,1.5,2.0
+E029,Mathématiques,Q11,Probabilités,2.0,4.0
+E029,Mathématiques,Q12,Probabilités,1.5,3.0
+E029,Bases de données,Q13,Modélisation,2.0,4.0
+E029,Bases de données,Q14,Modélisation,2.5,5.0
+E029,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E029,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E029,Bases de données,Q17,Jointures,2.5,4.0
+E029,Bases de données,Q18,Jointures,4.0,5.0
+E030,Python,Q01,Variables,3.0,4.0
+E030,Python,Q02,Variables,2.0,3.0
+E030,Python,Q03,Boucles,2.5,5.0
+E030,Python,Q04,Boucles,1.0,4.0
+E030,Python,Q05,Fonctions,0.5,2.0
+E030,Python,Q06,Fonctions,2.5,5.0
+E030,Mathématiques,Q07,Fractions,1.0,3.0
+E030,Mathématiques,Q08,Fractions,2.5,4.0
+E030,Mathématiques,Q09,Équations,3.0,5.0
+E030,Mathématiques,Q10,Équations,2.0,2.0
+E030,Mathématiques,Q11,Probabilités,2.5,4.0
+E030,Mathématiques,Q12,Probabilités,1.5,3.0
+E030,Bases de données,Q13,Modélisation,3.0,4.0
+E030,Bases de données,Q14,Modélisation,1.5,5.0
+E030,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E030,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E030,Bases de données,Q17,Jointures,1.5,4.0
+E030,Bases de données,Q18,Jointures,3.5,5.0
+E031,Python,Q01,Variables,2.5,4.0
+E031,Python,Q02,Variables,1.5,3.0
+E031,Python,Q03,Boucles,2.0,5.0
+E031,Python,Q04,Boucles,2.5,4.0
+E031,Python,Q05,Fonctions,1.5,2.0
+E031,Python,Q06,Fonctions,3.0,5.0
+E031,Mathématiques,Q07,Fractions,1.5,3.0
+E031,Mathématiques,Q08,Fractions,2.0,4.0
+E031,Mathématiques,Q09,Équations,3.5,5.0
+E031,Mathématiques,Q10,Équations,1.0,2.0
+E031,Mathématiques,Q11,Probabilités,2.0,4.0
+E031,Mathématiques,Q12,Probabilités,1.5,3.0
+E031,Bases de données,Q13,Modélisation,2.5,4.0
+E031,Bases de données,Q14,Modélisation,3.5,5.0
+E031,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E031,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E031,Bases de données,Q17,Jointures,2.0,4.0
+E031,Bases de données,Q18,Jointures,2.0,5.0
+E032,Python,Q01,Variables,3.5,4.0
+E032,Python,Q02,Variables,3.0,3.0
+E032,Python,Q03,Boucles,3.5,5.0
+E032,Python,Q04,Boucles,2.0,4.0
+E032,Python,Q05,Fonctions,2.0,2.0
+E032,Python,Q06,Fonctions,5.0,5.0
+E032,Mathématiques,Q07,Fractions,3.0,3.0
+E032,Mathématiques,Q08,Fractions,4.0,4.0
+E032,Mathématiques,Q09,Équations,4.0,5.0
+E032,Mathématiques,Q10,Équations,1.5,2.0
+E032,Mathématiques,Q11,Probabilités,2.0,4.0
+E032,Mathématiques,Q12,Probabilités,3.0,3.0
+E032,Bases de données,Q13,Modélisation,4.0,4.0
+E032,Bases de données,Q14,Modélisation,4.5,5.0
+E032,Bases de données,Q15,Requêtes SQL,3.0,3.0
+E032,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E032,Bases de données,Q17,Jointures,4.0,4.0
+E032,Bases de données,Q18,Jointures,4.0,5.0
+E033,Python,Q01,Variables,3.0,4.0
+E033,Python,Q02,Variables,2.5,3.0
+E033,Python,Q03,Boucles,2.5,5.0
+E033,Python,Q04,Boucles,1.5,4.0
+E033,Python,Q05,Fonctions,1.0,2.0
+E033,Python,Q06,Fonctions,3.5,5.0
+E033,Mathématiques,Q07,Fractions,3.0,3.0
+E033,Mathématiques,Q08,Fractions,3.5,4.0
+E033,Mathématiques,Q09,Équations,4.5,5.0
+E033,Mathématiques,Q10,Équations,1.0,2.0
+E033,Mathématiques,Q11,Probabilités,1.5,4.0
+E033,Mathématiques,Q12,Probabilités,1.5,3.0
+E033,Bases de données,Q13,Modélisation,2.5,4.0
+E033,Bases de données,Q14,Modélisation,4.0,5.0
+E033,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E033,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E033,Bases de données,Q17,Jointures,2.5,4.0
+E033,Bases de données,Q18,Jointures,2.5,5.0
+E034,Python,Q01,Variables,1.5,4.0
+E034,Python,Q02,Variables,1.0,3.0
+E034,Python,Q03,Boucles,2.0,5.0
+E034,Python,Q04,Boucles,1.0,4.0
+E034,Python,Q05,Fonctions,0.5,2.0
+E034,Python,Q06,Fonctions,2.0,5.0
+E034,Mathématiques,Q07,Fractions,1.5,3.0
+E034,Mathématiques,Q08,Fractions,3.0,4.0
+E034,Mathématiques,Q09,Équations,2.5,5.0
+E034,Mathématiques,Q10,Équations,0.5,2.0
+E034,Mathématiques,Q11,Probabilités,1.5,4.0
+E034,Mathématiques,Q12,Probabilités,1.0,3.0
+E034,Bases de données,Q13,Modélisation,0.5,4.0
+E034,Bases de données,Q14,Modélisation,2.5,5.0
+E034,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E034,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E034,Bases de données,Q17,Jointures,3.0,4.0
+E034,Bases de données,Q18,Jointures,3.0,5.0
+E035,Python,Q01,Variables,3.0,4.0
+E035,Python,Q02,Variables,2.0,3.0
+E035,Python,Q03,Boucles,4.5,5.0
+E035,Python,Q04,Boucles,2.0,4.0
+E035,Python,Q05,Fonctions,1.5,2.0
+E035,Python,Q06,Fonctions,4.0,5.0
+E035,Mathématiques,Q07,Fractions,2.5,3.0
+E035,Mathématiques,Q08,Fractions,3.0,4.0
+E035,Mathématiques,Q09,Équations,3.5,5.0
+E035,Mathématiques,Q10,Équations,1.5,2.0
+E035,Mathématiques,Q11,Probabilités,2.5,4.0
+E035,Mathématiques,Q12,Probabilités,2.0,3.0
+E035,Bases de données,Q13,Modélisation,2.5,4.0
+E035,Bases de données,Q14,Modélisation,4.0,5.0
+E035,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E035,Bases de données,Q16,Requêtes SQL,2.0,2.0
+E035,Bases de données,Q17,Jointures,1.0,4.0
+E035,Bases de données,Q18,Jointures,4.5,5.0
+E036,Python,Q01,Variables,3.0,4.0
+E036,Python,Q02,Variables,0.5,3.0
+E036,Python,Q03,Boucles,1.0,5.0
+E036,Python,Q04,Boucles,1.0,4.0
+E036,Python,Q05,Fonctions,0.5,2.0
+E036,Python,Q06,Fonctions,2.0,5.0
+E036,Mathématiques,Q07,Fractions,1.0,3.0
+E036,Mathématiques,Q08,Fractions,3.0,4.0
+E036,Mathématiques,Q09,Équations,3.5,5.0
+E036,Mathématiques,Q10,Équations,1.5,2.0
+E036,Mathématiques,Q11,Probabilités,2.0,4.0
+E036,Mathématiques,Q12,Probabilités,1.0,3.0
+E036,Bases de données,Q13,Modélisation,2.0,4.0
+E036,Bases de données,Q14,Modélisation,3.0,5.0
+E036,Bases de données,Q15,Requêtes SQL,1.0,3.0
+E036,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E036,Bases de données,Q17,Jointures,1.5,4.0
+E036,Bases de données,Q18,Jointures,2.0,5.0
+E037,Python,Q01,Variables,3.0,4.0
+E037,Python,Q02,Variables,2.5,3.0
+E037,Python,Q03,Boucles,2.0,5.0
+E037,Python,Q04,Boucles,2.5,4.0
+E037,Python,Q05,Fonctions,1.0,2.0
+E037,Python,Q06,Fonctions,4.0,5.0
+E037,Mathématiques,Q07,Fractions,2.5,3.0
+E037,Mathématiques,Q08,Fractions,2.5,4.0
+E037,Mathématiques,Q09,Équations,4.0,5.0
+E037,Mathématiques,Q10,Équations,1.0,2.0
+E037,Mathématiques,Q11,Probabilités,3.0,4.0
+E037,Mathématiques,Q12,Probabilités,1.5,3.0
+E037,Bases de données,Q13,Modélisation,2.5,4.0
+E037,Bases de données,Q14,Modélisation,4.5,5.0
+E037,Bases de données,Q15,Requêtes SQL,2.0,3.0
+E037,Bases de données,Q16,Requêtes SQL,1.0,2.0
+E037,Bases de données,Q17,Jointures,1.5,4.0
+E037,Bases de données,Q18,Jointures,3.5,5.0
+E038,Python,Q01,Variables,1.0,4.0
+E038,Python,Q02,Variables,2.0,3.0
+E038,Python,Q03,Boucles,0.0,5.0
+E038,Python,Q04,Boucles,1.5,4.0
+E038,Python,Q05,Fonctions,1.0,2.0
+E038,Python,Q06,Fonctions,2.0,5.0
+E038,Mathématiques,Q07,Fractions,1.0,3.0
+E038,Mathématiques,Q08,Fractions,2.0,4.0
+E038,Mathématiques,Q09,Équations,2.0,5.0
+E038,Mathématiques,Q10,Équations,1.0,2.0
+E038,Mathématiques,Q11,Probabilités,1.5,4.0
+E038,Mathématiques,Q12,Probabilités,1.0,3.0
+E038,Bases de données,Q13,Modélisation,1.5,4.0
+E038,Bases de données,Q14,Modélisation,2.0,5.0
+E038,Bases de données,Q15,Requêtes SQL,1.5,3.0
+E038,Bases de données,Q16,Requêtes SQL,0.5,2.0
+E038,Bases de données,Q17,Jointures,0.5,4.0
+E038,Bases de données,Q18,Jointures,2.5,5.0
+E039,Python,Q01,Variables,2.0,4.0
+E039,Python,Q02,Variables,1.5,3.0
+E039,Python,Q03,Boucles,1.0,5.0
+E039,Python,Q04,Boucles,1.0,4.0
+E039,Python,Q05,Fonctions,1.0,2.0
+E039,Python,Q06,Fonctions,2.0,5.0
+E039,Mathématiques,Q07,Fractions,1.5,3.0
+E039,Mathématiques,Q08,Fractions,1.5,4.0
+E039,Mathématiques,Q09,Équations,3.0,5.0
+E039,Mathématiques,Q10,Équations,0.5,2.0
+E039,Mathématiques,Q11,Probabilités,2.5,4.0
+E039,Mathématiques,Q12,Probabilités,1.5,3.0
+E039,Bases de données,Q13,Modélisation,2.0,4.0
+E039,Bases de données,Q14,Modélisation,3.5,5.0
+E039,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E039,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E039,Bases de données,Q17,Jointures,0.5,4.0
+E039,Bases de données,Q18,Jointures,1.0,5.0
+E040,Python,Q01,Variables,2.5,4.0
+E040,Python,Q02,Variables,2.0,3.0
+E040,Python,Q03,Boucles,2.5,5.0
+E040,Python,Q04,Boucles,1.0,4.0
+E040,Python,Q05,Fonctions,1.5,2.0
+E040,Python,Q06,Fonctions,3.0,5.0
+E040,Mathématiques,Q07,Fractions,2.0,3.0
+E040,Mathématiques,Q08,Fractions,2.0,4.0
+E040,Mathématiques,Q09,Équations,3.0,5.0
+E040,Mathématiques,Q10,Équations,1.0,2.0
+E040,Mathématiques,Q11,Probabilités,2.0,4.0
+E040,Mathématiques,Q12,Probabilités,2.5,3.0
+E040,Bases de données,Q13,Modélisation,2.0,4.0
+E040,Bases de données,Q14,Modélisation,5.0,5.0
+E040,Bases de données,Q15,Requêtes SQL,2.5,3.0
+E040,Bases de données,Q16,Requêtes SQL,1.5,2.0
+E040,Bases de données,Q17,Jointures,2.0,4.0
+E040,Bases de données,Q18,Jointures,3.5,5.0

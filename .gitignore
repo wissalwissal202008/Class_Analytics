@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+
+# Configuration locale de Claude Code
+.claude/
+
+# Fichiers temporaires Office
+~$*
