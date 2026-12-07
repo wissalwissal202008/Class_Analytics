@@ -12,3 +12,7 @@ venv/
 
 # Fichiers temporaires Office
 ~$*
+
+# Secrets : la clé API reste hors de GitHub (cahier des charges 5.3)
+.env
+.streamlit/secrets.toml
