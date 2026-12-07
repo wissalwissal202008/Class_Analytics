@@ -8,6 +8,7 @@ import os
 import sys
 import json
 import pytest
+import pandas as pd
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -21,29 +22,28 @@ from modules.agent import TOOLS, _execute_tool, generate_recommendations, ask_ag
 # df_propre simulé avec colonnes en MAJUSCULES (format Wissal)
 # ─────────────────────────────────────────────────────────────────────────────
 
-_DF_PROPRE_TEST = {
-    "_stats": {
-        "nb_etudiants": 30,
-        "moyenne_generale": 11.5,
-        "taux_reussite_global": 0.60,
-        "ecart_type": 3.2,
-    },
-    "_par_matiere": [
-        {"Matiere": "Python",        "moyenne": 10.0, "Taux_reussite": 0.50},
-        {"Matiere": "Algorithmique", "moyenne": 12.5, "Taux_reussite": 0.68},
-        {"Matiere": "C",             "moyenne": 9.0,  "Taux_reussite": 0.40},
-    ],
-    "_notions": [
-        {"Notion": "Boucles",      "Matiere": "Python",        "Taux_maitrise": 0.32},
-        {"Notion": "Récursivité",  "Matiere": "Algorithmique", "Taux_maitrise": 0.45},
-        {"Notion": "Pointeurs",    "Matiere": "C",             "Taux_maitrise": 0.20},
-    ],
-    "_questions": [
-        {"Question_ID": "Q07", "Notion": "Boucles",     "Matiere": "Python",        "Taux_reussite": 0.30},
-        {"Question_ID": "Q12", "Notion": "Pointeurs",   "Matiere": "C",             "Taux_reussite": 0.20},
-        {"Question_ID": "Q03", "Notion": "Récursivité", "Matiere": "Algorithmique", "Taux_reussite": 0.40},
-    ],
-}
+def _build_df_propre_test():
+    """df_propre brut (format reel) : 30 etudiants x 3 questions."""
+    questions = [
+        ("Q07", "Boucles", "Python", 9),
+        ("Q12", "Pointeurs", "C", 6),
+        ("Q03", "R\u00e9cursivit\u00e9", "Algorithmique", 12),
+    ]
+    lignes = []
+    for q, notion, matiere, nb_ok in questions:
+        for i in range(30):
+            lignes.append({
+                "Etudiant_ID": f"E{i + 1:02d}",
+                "Matiere": matiere,
+                "Question_ID": q,
+                "Notion": notion,
+                "Note": 2.0 if i < nb_ok else 0.0,
+                "Note_Max": 2.0,
+            })
+    return pd.DataFrame(lignes)
+
+
+_DF_PROPRE_TEST = _build_df_propre_test()
 
 RESULTATS_TEST = {
     "df_propre": _DF_PROPRE_TEST,
@@ -130,7 +130,7 @@ class TestExecuteTool:
         result = _execute_tool("stats_generales", {}, RESULTATS_TEST)
         assert result["outil"] == "stats_generales"
         assert "resultat" in result
-        # Le résultat vient de _DF_PROPRE_TEST["_stats"]
+        # Le résultat vient du DataFrame df_propre.
         assert result["resultat"]["nb_etudiants"] == 30
 
     def test_analyse_matieres_retourne_liste(self):
@@ -159,9 +159,10 @@ class TestExecuteTool:
         result = _execute_tool("detail_question", {"question_id": "Q07"}, RESULTATS_TEST)
         assert result["outil"] == "detail_question"
         assert "resultat" in result
-        # Résultat : liste d'un seul enregistrement
-        assert isinstance(result["resultat"], list)
-        assert result["resultat"][0]["Question_ID"] == "Q07"
+        # Résultat : dictionnaire de détails de la question
+        assert isinstance(result["resultat"], dict)
+        assert result["resultat"]["notion"] == "Boucles"
+        assert result["resultat"]["matiere"] == "Python"
 
     def test_detail_question_inexistante_retourne_erreur(self):
         """CDC 4.4.6 : question_details lève ValueError → retourner un dict erreur."""
@@ -400,7 +401,7 @@ class TestAskAgent:
         monkeypatch.setattr(config, "LOCAL_MODEL", "qwen3")
         monkeypatch.setattr(config, "MAX_HISTORY_TURNS", 2)
         historique = []
-        for i in range(10):
+        for i in range(30):
             historique.append({"role": "user", "content": f"Question {i}"})
             historique.append({"role": "assistant", "content": f"Réponse {i}"})
         fake_client = MagicMock()

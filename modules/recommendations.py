@@ -73,7 +73,7 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
         if taux >= config.SEUIL_MAITRISE:
             continue
 
-        taux_pct = round(taux * 100, 1)
+        taux_pct = round(taux * 100)
         nom_notion = _get(notion, "Notion", "notion", default="notion inconnue")
         matiere = _get(notion, "Matiere", "matiere", default="matière inconnue")
 
@@ -97,8 +97,11 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
             "notion": nom_notion,
             "matiere": matiere,
             "constat": (
-                f"Le taux de maîtrise de la notion « {nom_notion} » en {matiere} "
-                f"est de {taux_pct} %, en dessous du seuil de "
+                f"Le taux de maîtrise de la notion « {nom_notion} »"
+                f" en {matiere}" if matiere != "Non renseignée" else
+                f"Le taux de maîtrise de la notion « {nom_notion} »"
+            ) + (
+                f" est de {taux_pct} %, en dessous du seuil de "
                 f"{round(config.SEUIL_MAITRISE * 100)} %."
             ),
             "chiffre": f"{taux_pct} %",
@@ -128,7 +131,9 @@ def fallback_recommendations(resultats: dict[str, Any]) -> list[dict[str, Any]]:
         question_id = _get(question, "Question_ID", "id", default="?")
         nom_notion = _get(question, "Notion", "notion", default="")
         matiere = _get(question, "Matiere", "matiere", default="matière inconnue")
-        taux_pct = round(taux * 100, 1)
+        taux_pct = round(taux * 100)
+        if nom_notion == "Non renseignée":
+            nom_notion = ""
 
         reco_question: dict[str, Any] = {
             "notion": nom_notion if nom_notion else f"Question {question_id}",

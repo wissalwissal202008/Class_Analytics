@@ -29,11 +29,9 @@ from modules.llm_client import call_llm, get_client, LLMUnavailableError
 from modules.prompts import SYSTEM_PROMPT_RECO, SYSTEM_PROMPT_AGENT
 from modules.recommendations import fallback_recommendations, validate_recommendation
 
-# Modules de Wissal (stubs pendant le développement ; vrais modules après fusion)
-# Note : on importe les stubs explicitement pour éviter le conflit avec
-# le module standard Python "statistics".
-from modules import statistics_stub as statistics
-from modules import performance_analysis_stub as performance_analysis
+# Modules de Wissal
+from modules import statistics
+from modules import performance_analysis
 
 logger = logging.getLogger(__name__)
 

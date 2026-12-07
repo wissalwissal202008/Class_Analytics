@@ -57,3 +57,12 @@ SEUIL_MAITRISE: float = float(os.getenv("SEUIL_MAITRISE", "0.5"))   # CDC : 0.5
 
 # En dessous de ce taux, une question est considérée comme "faible"
 SEUIL_QUESTION_FAIBLE: float = float(os.getenv("SEUIL_QUESTION_FAIBLE", "0.50"))
+
+# --- Constantes partagees avec data-analysis ---
+SEUIL_REUSSITE = 0.5
+SEUIL_ADMIS = 10
+MIN_QUESTIONS_DIFFICULTE = 2
+NB_QUESTIONS_FAIBLES = 5
+COLONNES_REQUISES = ["Etudiant_ID", "Matiere", "Question_ID", "Notion", "Note", "Note_Max"]
+COLONNES_CORRESPONDANCE = ["Question_ID", "Matiere", "Notion", "Note_Max"]
+EXTENSIONS_ACCEPTEES = [".csv", ".xlsx"]
