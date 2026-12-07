@@ -146,7 +146,7 @@ def plot_moyenne_par_matiere(
     _verifier_colonnes(df, ["Matiere", "Moyenne"], "plot_moyenne_par_matiere")
 
     donnees = df.sort_values("Moyenne", ascending=False)
-    hover = "<b>%{x}</b><br>Moyenne : %{y:.1f}/20"
+    hover = "<b>%{x}</b><br>Moyenne : %{y:.2f}/20"
     custom = None
     if "Taux_reussite" in donnees.columns:
         custom = en_proportion(donnees["Taux_reussite"])
@@ -157,7 +157,7 @@ def plot_moyenne_par_matiere(
             x=donnees["Matiere"],
             y=donnees["Moyenne"],
             customdata=custom,
-            text=donnees["Moyenne"].map(lambda v: f"{v:.1f}".replace(".", ",")),
+            text=donnees["Moyenne"].map(lambda v: f"{v:.2f}".replace(".", ",")),
             # Valeur à l'intérieur, en haut de la barre : la ligne du seuil ne la barre pas.
             textposition="inside",
             insidetextanchor="end",

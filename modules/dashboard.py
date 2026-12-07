@@ -88,14 +88,14 @@ def formater(valeur, style: str) -> str:
     if style == "entier":
         return f"{int(valeur)}"
     if style == "note":
-        return f"{_decimal(valeur)} / 20"
+        return f"{_decimal(valeur, 2)} / 20"
     if style == "pourcentage":
         return f"{_decimal(viz.en_proportion(valeur) * 100, 0)} %"
     if style == "intervalle":
         bas, haut = valeur
         if bas is None or haut is None:
             return "—"
-        return f"{_decimal(bas)} – {_decimal(haut)}"
+        return f"{_decimal(bas, 2)} – {_decimal(haut, 2)}"
     return str(valeur)
 
 

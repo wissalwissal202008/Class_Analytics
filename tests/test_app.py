@@ -54,8 +54,8 @@ def test_indicateurs_et_resume_import():
     assert not at.exception
     tuiles = {m.label: m.value for m in at.metric}
     assert tuiles["Étudiants"] == "4"
-    assert tuiles["Moyenne de la classe"] == "10,6 / 20"
-    assert tuiles["Notes extrêmes"] == "7,0 – 15,0"
+    assert tuiles["Moyenne de la classe"] == "10,62 / 20"
+    assert tuiles["Notes extrêmes"] == "7,00 – 15,00"
     assert tuiles["Taux de réussite"] == "50 %"
     assert "**20** lignes acceptées · **1** lignes rejetées" in at.warning[0].value
 

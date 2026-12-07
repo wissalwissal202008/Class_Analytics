@@ -11,11 +11,11 @@ except ModuleNotFoundError:
 
 
 def test_formater_indicateurs():
-    assert dashboard.formater(12.456, "note") == "12,5 / 20"
+    assert dashboard.formater(12.456, "note") == "12,46 / 20"
     assert dashboard.formater(0.64, "pourcentage") == "64 %"
     assert dashboard.formater(64, "pourcentage") == "64 %"  # déjà en %
     assert dashboard.formater(40, "entier") == "40"
-    assert dashboard.formater((4.2, 18.0), "intervalle") == "4,2 – 18,0"
+    assert dashboard.formater((4.2, 18.0), "intervalle") == "4,20 – 18,00"
 
 
 def test_formater_valeur_absente():
