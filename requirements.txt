@@ -7,3 +7,11 @@ pytest==9.2.0
 # ── Interface & tableau de bord (Aya)
 streamlit>=1.50
 plotly>=6.0
+
+# ── Agent IA (Douaa)
+# LLM & API
+openai>=1.0.0
+# Variables d'environnement
+python-dotenv>=1.0.0
+# Tests
+pytest-mock>=3.0.0
