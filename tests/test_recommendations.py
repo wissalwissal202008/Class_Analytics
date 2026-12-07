@@ -193,6 +193,38 @@ class TestValidateRecommendation:
         reco["notion"] = "Notion Inventée Inexistante"
         assert validate_recommendation(reco, RESULTATS_COMPLETS) is False
 
+    def test_question_sans_notion_et_id_existant_acceptée(self):
+        resultats = {
+            **RESULTATS_COMPLETS,
+            "questions_faibles": [
+                {"Question_ID": "Q1", "Notion": "Non renseignée", "Matiere": "Python", "Taux_reussite": 0.30},
+            ],
+        }
+        reco = {
+            **self._reco_valide(),
+            "notion": "Question Q1",
+            "chiffre": "30 %",
+        }
+        assert validate_recommendation(reco, resultats) is True
+
+    def test_question_sans_notion_et_id_inexistant_rejetée(self):
+        resultats = {
+            **RESULTATS_COMPLETS,
+            "questions_faibles": [
+                {"Question_ID": "Q1", "Notion": "Non renseignée", "Matiere": "Python", "Taux_reussite": 0.30},
+            ],
+        }
+        reco = {
+            **self._reco_valide(),
+            "notion": "Question Q2",
+            "chiffre": "30 %",
+        }
+        assert validate_recommendation(reco, resultats) is False
+
+    def test_libelle_question_mal_formé_rejeté(self):
+        reco = {**self._reco_valide(), "notion": "Question Q inconnue"}
+        assert validate_recommendation(reco, RESULTATS_COMPLETS) is False
+
     def test_matière_inventée_rejetée(self):
         reco = self._reco_valide()
         reco["matiere"] = "Matière Inventée"

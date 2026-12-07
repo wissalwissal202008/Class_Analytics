@@ -12,6 +12,7 @@ Corrections CDC 4.4.6 :
 """
 
 import logging
+import re
 from typing import Any
 
 import config
@@ -208,6 +209,7 @@ def validate_recommendation(
         _extract_set(notions_connues, "Notion", "notion")
         | _extract_set(questions_connues, "Notion", "notion")
     )
+    question_ids_valides = _extract_set(questions_connues, "Question_ID", "question_id", "id")
     matieres_valides = (
         _extract_set(matieres_connues, "Matiere", "matiere")
         | _extract_set(notions_connues, "Matiere", "matiere")
@@ -215,7 +217,15 @@ def validate_recommendation(
     )
 
     # ── Contrôle 2 : notion existe dans les données ──────────────────────────
-    if notions_valides and notion_citee.lower() not in notions_valides:
+    question_sans_notion = re.fullmatch(r"Question\s+(Q\w+)", notion_citee, re.IGNORECASE)
+    if question_sans_notion:
+        if question_sans_notion.group(1).lower() not in question_ids_valides:
+            logger.warning(
+                "validate_recommendation : question '%s' absente des questions faibles.",
+                question_sans_notion.group(1),
+            )
+            return False
+    elif notions_valides and notion_citee.lower() not in notions_valides:
         logger.warning(
             "validate_recommendation : notion '%s' absente. Connues : %s",
             notion_citee, notions_valides,
