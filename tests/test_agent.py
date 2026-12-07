@@ -234,6 +234,31 @@ class TestGenerateRecommendations:
         recos = generate_recommendations(RESULTATS_TEST, client=fake_client)
         assert len(recos) >= 1
 
+    def test_dataframe_transmis_au_llm_et_recos_recuperees(self, monkeypatch):
+        monkeypatch.setattr(config, "LLM_MODE", "local")
+        monkeypatch.setattr(config, "LOCAL_MODEL", "qwen3")
+        resultats = {
+            **RESULTATS_TEST,
+            "par_matiere": pd.DataFrame(RESULTATS_TEST["par_matiere"]),
+            "notions_a_revoir": pd.DataFrame(RESULTATS_TEST["notions_a_revoir"]),
+            "questions_faibles": pd.DataFrame(RESULTATS_TEST["questions_faibles"]),
+        }
+        fake_client = MagicMock()
+        fake_client.chat.completions.create.return_value = _make_fake_response(
+            content=self._recos_llm_valides()
+        )
+
+        recos = generate_recommendations(resultats, client=fake_client)
+
+        assert recos
+        assert all(reco["source"] == "llm" for reco in recos)
+        messages = fake_client.chat.completions.create.call_args.kwargs["messages"]
+        contenu = messages[-1]["content"]
+        assert '"par_matiere"' in contenu
+        assert '"notions_a_revoir"' in contenu
+        assert '"questions_faibles"' in contenu
+        assert "Boucles" in contenu
+
     def test_bascule_fallback_si_llm_indisponible(self, monkeypatch):
         monkeypatch.setattr(config, "LLM_MODE", "local")
         monkeypatch.setattr(config, "SEUIL_MAITRISE", 0.5)
@@ -298,6 +323,40 @@ class TestGenerateRecommendations:
 # ─────────────────────────────────────────────────────────────────────────────
 
 class TestAskAgent:
+
+    def test_mode_contexte_accepte_dataframes(self, monkeypatch):
+        monkeypatch.setattr(config, "AGENT_MODE", "contexte")
+        monkeypatch.setattr(config, "LLM_MODE", "local")
+        monkeypatch.setattr(config, "LOCAL_MODEL", "qwen3")
+        monkeypatch.setattr(config, "MAX_HISTORY_TURNS", 10)
+        resultats = {
+            **RESULTATS_TEST,
+            "par_matiere": pd.DataFrame(RESULTATS_TEST["par_matiere"]),
+            "notions_a_revoir": pd.DataFrame(RESULTATS_TEST["notions_a_revoir"]),
+            "questions_faibles": pd.DataFrame(RESULTATS_TEST["questions_faibles"]),
+        }
+        fake_client = MagicMock()
+        fake_client.chat.completions.create.return_value = _make_fake_response(
+            content="La notion Boucles est à revoir en Python."
+        )
+
+        response = ask_agent("Quelle notion faut-il revoir ?", resultats, client=fake_client)
+
+        assert "Boucles" in response
+        messages = fake_client.chat.completions.create.call_args.kwargs["messages"]
+        contenu = messages[-1]["content"]
+        assert '"par_matiere"' in contenu
+        assert '"notions_a_revoir"' in contenu
+        assert '"questions_faibles"' in contenu
+
+    def test_mode_contexte_gere_llm_indisponible_a_initialisation(self, monkeypatch):
+        monkeypatch.setattr(config, "AGENT_MODE", "contexte")
+        with patch(
+            "modules.agent.get_client",
+            side_effect=LLMUnavailableError(mode="local", reason="Connexion refusée"),
+        ):
+            response = ask_agent("Résume les résultats.", RESULTATS_TEST)
+        assert "indisponible" in response
 
     def test_mode_context_retourne_réponse(self, monkeypatch):
         monkeypatch.setattr(config, "AGENT_MODE", "context")

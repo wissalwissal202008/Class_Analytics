@@ -51,6 +51,21 @@ def _to_records(obj: Any) -> Any:
     return obj
 
 
+def _non_vide(valeur: Any) -> bool:
+    """Vérifie qu'une valeur contient des données sans évaluer un DataFrame."""
+    if valeur is None:
+        return False
+
+    est_vide = getattr(valeur, "empty", None)
+    if est_vide is not None:
+        return not est_vide
+
+    try:
+        return len(valeur) > 0
+    except TypeError:
+        return bool(valeur)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # A. DÉFINITION DES OUTILS (function-calling)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -248,7 +263,7 @@ def generate_recommendations(
     notions = _to_records(notions_raw) if not isinstance(notions_raw, list) else notions_raw
     questions = _to_records(questions_raw) if not isinstance(questions_raw, list) else questions_raw
 
-    if not notions and not questions:
+    if not _non_vide(notions) and not _non_vide(questions):
         logger.info("generate_recommendations : aucune donnée à analyser, retour vide.")
         return []
 
@@ -258,12 +273,13 @@ def generate_recommendations(
         "questions_faibles": questions,
     }
     # Ajout des statistiques générales (clé CDC : stats_generales)
-    if resultats.get("stats_generales"):
-        donnees_prompt["stats_generales"] = resultats["stats_generales"]
+    stats_generales = resultats.get("stats_generales")
+    if _non_vide(stats_generales):
+        donnees_prompt["stats_generales"] = _to_records(stats_generales)
     # Ajout des matières (clé CDC : par_matiere)
-    if resultats.get("par_matiere"):
-        par_mat = resultats["par_matiere"]
-        donnees_prompt["par_matiere"] = _to_records(par_mat) if not isinstance(par_mat, list) else par_mat
+    par_mat = resultats.get("par_matiere")
+    if _non_vide(par_mat):
+        donnees_prompt["par_matiere"] = _to_records(par_mat)
 
     contenu_prompt = (
         "Voici les résultats agrégés de l'analyse de la classe. "
@@ -351,9 +367,21 @@ def ask_agent(
         return "Veuillez poser une question pour que je puisse vous aider."
 
     if client is None:
-        client = get_client()
+        try:
+            client = get_client()
+        except LLMUnavailableError as exc:
+            logger.error("ask_agent : LLM indisponible : %s", exc)
+            return (
+                "Je suis désolé, le service LLM est momentanément indisponible. "
+                "Veuillez réessayer ultérieurement."
+            )
+        except Exception as exc:
+            logger.error("ask_agent : erreur lors de l'initialisation du LLM : %s", exc)
+            return "Une erreur inattendue s'est produite. Veuillez réessayer."
 
     mode = config.AGENT_MODE.strip().lower()
+    if mode == "contexte":
+        mode = "context"
 
     messages: list[dict[str, str]] = [
         {"role": "system", "content": SYSTEM_PROMPT_AGENT}
@@ -477,17 +505,15 @@ def _ask_agent_context(
     """Mode context : données agrégées injectées directement dans le prompt."""
     # CDC 4.4.6 : clés stats_generales et par_matiere
     contexte: dict[str, Any] = {}
-    if resultats.get("stats_generales"):
-        contexte["stats_generales"] = resultats["stats_generales"]
-    if resultats.get("par_matiere"):
-        par_mat = resultats["par_matiere"]
-        contexte["par_matiere"] = _to_records(par_mat) if not isinstance(par_mat, list) else par_mat
-    if resultats.get("notions_a_revoir"):
-        notions = resultats["notions_a_revoir"]
-        contexte["notions_a_revoir"] = _to_records(notions) if not isinstance(notions, list) else notions
-    if resultats.get("questions_faibles"):
-        questions = resultats["questions_faibles"]
-        contexte["questions_faibles"] = _to_records(questions) if not isinstance(questions, list) else questions
+    for cle in (
+        "stats_generales",
+        "par_matiere",
+        "notions_a_revoir",
+        "questions_faibles",
+    ):
+        valeur = resultats.get(cle)
+        if _non_vide(valeur):
+            contexte[cle] = _to_records(valeur)
 
     if not contexte:
         return (
